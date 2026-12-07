@@ -30,7 +30,7 @@ def load_rows(path: Path, split: str) -> list[dict]:
         ]
 
 
-def evaluate(retriever, rows: list[dict], threshold: float, calibration: dict | None = None) -> tuple[dict, list[dict]]:
+def evaluate(retriever, rows: list[dict], threshold: float, calibration: dict | None = None, retriever_name: str = "tfidf") -> tuple[dict, list[dict]]:
     detailed = []
     latencies_ms = []
 
@@ -48,14 +48,12 @@ def evaluate(retriever, rows: list[dict], threshold: float, calibration: dict | 
 
         if calibration:
             top_score = confidence_for(retriever, row["query"], calibration)
-            tau_answer = float(calibration["threshold_answer"])
+            config_path = ROOT / "app" / "rag" / "config.json"
+            frozen = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
+            tau_answer = float(frozen["tau"] if retriever_name == "hybrid" else calibration["threshold_answer"])
             tau_clarify = float(calibration["threshold_clarify"])
             small_margin = float(calibration.get("small_margin", 0.05))
-            decision = (
-                "answer" if top_score >= tau_answer and relative_margin >= small_margin
-                else "clarify" if top_score >= tau_clarify or relative_margin < small_margin
-                else "no_match"
-            )
+            decision = "answer" if top_score >= tau_answer else "no_match"
             abstained = decision == "no_match"
         else:
             decision = "answer"
@@ -110,9 +108,13 @@ def main() -> None:
     calibration = None
     if args.use_calibration:
         dev_rows = load_rows(Path(args.queries), "dev")
+        config_path = ROOT / "app" / "rag" / "config.json"
+        frozen = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
         calibration = fit_calibration(retriever, dev_rows, args.retriever)
+        if args.retriever == "hybrid" and frozen:
+            calibration["threshold_answer"] = float(frozen["tau"])
 
-    summary, detailed = evaluate(retriever, rows, args.threshold, calibration)
+    summary, detailed = evaluate(retriever, rows, args.threshold, calibration, args.retriever)
 
     output = {
         "retriever": args.retriever,

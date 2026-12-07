@@ -229,7 +229,7 @@ def main() -> None:
         tfidf_test = next((row for row in test_rows if row["configuration"] == "tfidf" and row["target"] == 0.90), None)
         if hybrid_test and tfidf_test:
             lines.extend(["", "## Findings", ""])
-            lines.append(f"- Hybrid-small and TF-IDF tie on TEST Top-1 at {hybrid_test['top1']:.2%}.")
+            lines.append(f"- Hybrid-small and TF-IDF tie on TEST Top-1 at {hybrid_test['top1']:.2%}; hybrid coverage is {hybrid_test['coverage']:.2%} with answered precision {hybrid_test['answered_precision']:.2%}.")
             lines.append(f"- Hybrid-small gains mainly from rejecting uncertain queries: OOS not-answered {hybrid_test['oos_not_answered']:.2%}, ambiguous not-answered {hybrid_test['ambiguous_not_answered']:.2%}.")
             lines.append("- bge-large is not shipped because its fresh-process memory is substantially above the fast profile budget.")
 
@@ -240,9 +240,9 @@ def main() -> None:
                 "",
                 "## Full App RSS",
                 "",
-                "| Requests | RSS before | RSS after | Under 450 MB |",
+                "| Requests | RSS before | RSS after first / 20 | Under 450 MB |",
                 "|---:|---:|---:|---:|",
-                f"| {memory['requests']} | {memory['rss_before_mb']:.1f} MB | {memory['rss_after_20_requests_mb']:.1f} MB | {'yes' if memory['under_450_mb'] else 'no'} |",
+                f"| {memory['requests']} | {memory['rss_before_mb']:.1f} MB | {memory['rss_after_first_request_mb']:.1f} MB / {memory['rss_after_20_requests_mb']:.1f} MB | {'yes' if memory['under_450_mb'] else 'no'} |",
             ])
 
     threshold_path = ROOT / "eval" / "THRESHOLD_DIAGNOSTIC.md"

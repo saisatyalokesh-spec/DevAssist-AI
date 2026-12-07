@@ -3,7 +3,7 @@ from fastapi.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session as DbSession
 
 from app.backend.database import get_db
-from app.backend.services.rag_loader import get_engine
+from app.backend.services.rag_loader import get_engine, get_active_retriever
 from app.backend.services import session_engine
 from app.backend import db_models, schemas
 from app.backend.ocr.extractor import extract_text_from_bytes, InvalidImageError, OcrUnavailableError

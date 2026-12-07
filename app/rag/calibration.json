@@ -108,16 +108,29 @@
       0.2610542824811208
     ],
     "intercept": -1.9002467064088615,
-    "threshold_answer": 51.5,
-    "threshold_clarify": 5.0,
+    "threshold_answer": 70.33680609892704,
+    "threshold_clarify": 0.0,
+    "tau_90": {
+      "reachable": true,
+      "tau": 70.33680609892704,
+      "coverage": 0.625,
+      "answered_precision": 0.9076923076923077
+    },
+    "tau_85": {
+      "reachable": true,
+      "tau": 53.1775332392798,
+      "coverage": 0.8557692307692307,
+      "answered_precision": 0.8539325842696629
+    },
+    "tau_low": 0.9505867593599832,
     "small_margin": 0.15,
     "seed": 20261207,
     "cv_folds": 5,
     "dev_samples": 142,
-    "oof_abstain_rate": 1.0,
+    "oof_abstain_rate": 0.625,
     "isotonic_sanity": {
-      "single_feature_index": 6,
-      "oof_auc_proxy": 0.6134583036774199
+      "single_feature_index": 4,
+      "oof_auc_proxy": 0.6180163907607545
     }
   },
   "hybrid-small": {

@@ -116,6 +116,29 @@ def test_calibration_is_deterministic_and_thresholds_load(tmp_path):
     assert first == second
 
 
+def test_hybrid_result_coverage_matches_final_comparison():
+    import json
+
+    comparison = json.loads(__import__("pathlib").Path("eval/FINAL_COMPARISON.json").read_text(encoding="utf-8"))
+
+    for split in ("dev", "test"):
+        result = json.loads(__import__("pathlib").Path(f"eval/results/hybrid-{split}.json").read_text(encoding="utf-8"))
+        hybrid_row = next(
+            row for row in comparison[split]
+            if row["configuration"] == "hybrid-small" and row["target"] == 0.90
+        )
+        actual = result["metrics"]["coverage"]
+        assert abs(actual - hybrid_row["coverage"]) < 1e-12
+
+        per_type_answered = sum(
+            values["decision_splits"]["answered"]["point"] * values["count"]
+            for type_name, values in result["metrics"]["per_type"].items()
+            if type_name not in ("out_of_scope", "short_ambiguous")
+        ) / result["metrics"]["in_scope_count"]
+        overall_answered = result["metrics"]["coverage"]
+        assert abs(per_type_answered - overall_answered) < 1e-12
+
+
 def test_app_and_harness_fixed_query_decisions_match():
     import json
     from app.backend.services.rag_loader import get_active_retriever

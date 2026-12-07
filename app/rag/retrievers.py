@@ -184,6 +184,11 @@ class DenseRetriever:
         self.keys_path.write_text(json.dumps(chunk_text_hashes), encoding="utf-8")
         self.chunk_embeddings = matrix
 
+        # Preload the configured embedding model even when cache entries are valid.
+        if self.embedding_model is None:
+            from fastembed import TextEmbedding
+            self.embedding_model = TextEmbedding(model_name=self.model_name)
+
     def search_chunk_scores(self, query: str) -> list[tuple[Chunk, float]]:
         if not self.chunks:
             return []
