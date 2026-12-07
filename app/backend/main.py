@@ -21,12 +21,18 @@ FRONTEND_BUILD_DIR = Path(__file__).resolve().parents[2] / "app" / "frontend" / 
 # for Postgres in production, swap this for an Alembic migration).
 Base.metadata.create_all(bind=engine)
 
-# Warm the frozen retrieval configuration so dense embeddings are resident at
-# startup and the deployment memory measurement reflects real app usage.
+# Warm the frozen retriever in a background thread so /api/health remains responsive.
 try:
-    from app.backend.services.rag_loader import get_active_retriever
-    active_retriever = get_active_retriever()
-    active_retriever.search("401 unauthorized API token expired", k=3)
+    import threading
+
+    def _warm_retriever():
+        try:
+            from app.backend.services.rag_loader import get_active_retriever
+            get_active_retriever().search("401 unauthorized API token expired", k=3)
+        except Exception:
+            pass
+
+    threading.Thread(target=_warm_retriever, daemon=True, name="retriever-warmup").start()
 except Exception:
     pass
 

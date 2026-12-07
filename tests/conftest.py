@@ -43,3 +43,19 @@ def client(test_database_url):
         pass
 
     engine.dispose()
+
+
+CONFIDENT_IN_SCOPE_QUERY = (
+    "my API calls keep returning 401 unauthorized because the bearer token may have expired"
+)
+
+
+@pytest.fixture()
+def confident_analysis(client):
+    response = client.post("/api/analyze-text", json={"problem": CONFIDENT_IN_SCOPE_QUERY})
+    assert response.status_code == 200
+    analysis = response.json()
+    assert analysis["decision"] == "answer"
+    assert analysis["confidence"] >= 70.34
+    assert analysis["guide_id"] == "API-001"
+    return analysis

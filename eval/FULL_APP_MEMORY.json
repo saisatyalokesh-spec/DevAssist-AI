@@ -1,7 +1,7 @@
 {
-  "rss_before_mb": 6.01953125,
-  "rss_after_first_request_mb": 377.10546875,
-  "rss_after_20_requests_mb": 378.546875,
+  "rss_before_mb": 6.02734375,
+  "rss_after_first_request_mb": 264.7578125,
+  "rss_after_20_requests_mb": 271.71484375,
   "under_450_mb": true,
   "requests": 20
 }

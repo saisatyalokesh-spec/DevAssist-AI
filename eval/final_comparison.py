@@ -68,6 +68,8 @@ def evaluate(retriever, calibration, rows, tau):
         "coverage": answered_in_scope / len(in_scope) if in_scope else 0.0,
         "answered_precision": answer_precision,
         "answered_precision_ci": wilson_interval(correct_answered, answered),
+        "correct_answered": correct_answered,
+        "answered_count": answered,
         "unnecessary_cllarify_proxy": clarify / len(in_scope) if in_scope else 0.0,
         "oos_not_answered": 1 - oos_answered / len(oos) if oos else 0.0,
         "ambiguous_not_answered": 1 - ambiguous_answered / len(ambiguous) if ambiguous else 0.0,

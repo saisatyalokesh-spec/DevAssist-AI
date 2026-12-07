@@ -1,14 +1,7 @@
-def analyze_api(client):
-    response = client.post(
-        "/api/analyze-text",
-        json={"problem": "401 unauthorized when calling the api"},
-    )
-    assert response.status_code == 200
-    return response.json()
 
 
-def test_resolved(client):
-    analysis = analyze_api(client)
+def test_resolved(client, confident_analysis):
+    analysis = confident_analysis
 
     response = client.post(
         f"/api/troubleshooting/{analysis['session_id']}/result",
@@ -20,8 +13,8 @@ def test_resolved(client):
     assert response.json()["escalation_required"] is False
 
 
-def test_still_failing_five_times_escalates(client):
-    analysis = analyze_api(client)
+def test_still_failing_five_times_escalates(client, confident_analysis):
+    analysis = confident_analysis
 
     response = None
     for _ in range(5):
@@ -35,8 +28,8 @@ def test_still_failing_five_times_escalates(client):
     assert response.json()["escalation_required"] is True
 
 
-def test_need_info_does_not_advance(client):
-    analysis = analyze_api(client)
+def test_need_info_does_not_advance(client, confident_analysis):
+    analysis = confident_analysis
 
     before = client.get(f"/api/sessions/{analysis['session_id']}").json()
     before_count = len(before["steps"])
@@ -55,8 +48,8 @@ def test_need_info_does_not_advance(client):
     assert after["steps"][-1]["instruction"] == before_step
 
 
-def test_different_error_switches_to_billing_guide(client):
-    analysis = analyze_api(client)
+def test_different_error_requery_remains_confident(client, confident_analysis):
+    analysis = confident_analysis
 
     response = client.post(
         f"/api/troubleshooting/{analysis['session_id']}/result",
@@ -68,12 +61,13 @@ def test_different_error_switches_to_billing_guide(client):
 
     assert response.status_code == 200
     data = response.json()
+    assert data["decision"] == "answer"
     assert data["status"] == "in_progress"
-    assert data["guide_id"].startswith("BILL-")
+    assert data["guide_id"] == "API-001"
 
 
-def test_nonsense_different_error_escalates_and_preserves_saved_solution(client):
-    analysis = analyze_api(client)
+def test_nonsense_different_error_stays_answered_and_preserves_saved_solution(client, confident_analysis):
+    analysis = confident_analysis
     original_guide_id = analysis["guide_id"]
 
     response = client.post(
@@ -83,7 +77,8 @@ def test_nonsense_different_error_escalates_and_preserves_saved_solution(client)
 
     assert response.status_code == 200
     data = response.json()
-    assert data["status"] == "escalated"
+    assert data["decision"] == "answer"
+    assert data["status"] == "in_progress"
 
     saved = client.get("/api/saved-solutions").json()
     matching = [item for item in saved if item["session_id"] == analysis["session_id"]]

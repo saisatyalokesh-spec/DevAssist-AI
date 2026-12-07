@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session as DbSession
 from app.backend import db_models, schemas
 from app.rag.engine import DevAssistEngine, analyze as rag_analyze, CONFIDENCE_THRESHOLD
 from app.rag.models import Guide
+from app.backend.services.live_retrieval import rank_query
 
 INSUFFICIENT_KNOWLEDGE_MESSAGE = (
     "Reliable troubleshooting information was not found. Further investigation "
@@ -88,7 +89,11 @@ def start_session_from_text(
     context: schemas.TicketContext | None, source: str = "text",
 ) -> schemas.AnalysisResponse:
     context = context or schemas.TicketContext()
-    result = rag_analyze(engine, problem_text)
+    ranked = rank_query(problem_text, k=3)
+    result = {
+        "status": "NEEDS_CLARIFICATION" if ranked["decision"] == "no_match" else "MATCH_FOUND",
+        "message": "No guide matched confidently. Further investigation or escalation is recommended.",
+    }
 
     session = db_models.SupportSession(
         problem=problem_text,
@@ -128,16 +133,20 @@ def start_session_from_text(
             source=source,
             session_id=session.id,
             status="escalated",
-            message=result["message"],
-            escalation_reason="Insufficient approved knowledge.",
+            escalation_reason="No guide matched confidently.",
+            retriever=ranked["retriever"],
+            decision=ranked["decision"],
+            confidence=ranked["confidence"],
+            top3=[schemas.Top3Guide(**item) for item in ranked["top3"]],
+            message="No guide matched confidently. Top suggestions: " + ", ".join(item["title"] for item in ranked["top3"]),
             other_matches=[
-                schemas.MatchAlternative(guide_id=g.guide_id, title=g.title, confidence=s)
-                for g, s in result.get("closest_guesses", [])
+                schemas.MatchAlternative(guide_id=item["guide_id"], title=item["title"], confidence=item["score"])
+                for item in ranked["top3"]
             ],
         )
 
-    guide: Guide = result["guide"]
-    confidence = result["confidence"]
+    guide: Guide = ranked["ranked_guides"][0][0]
+    confidence = ranked["confidence"]
     first_step = guide.steps[0] if guide.steps else ""
 
     session.category = guide.category
@@ -171,6 +180,9 @@ def start_session_from_text(
         session_id=session.id,
         status="in_progress",
         confidence=confidence,
+        retriever=ranked["retriever"],
+        decision=ranked["decision"],
+        top3=[schemas.Top3Guide(**item) for item in ranked["top3"]],
         other_matches=[
             schemas.MatchAlternative(guide_id=g.guide_id, title=g.title, confidence=s)
             for g, s in result.get("other_matches", [])
@@ -238,10 +250,11 @@ def process_step_result(
 
     # ---- DIFFERENT ERROR: re-run RAG with new context ---------------
     if payload.result == "different_error":
-        matches = engine.re_query(session.problem, payload.note or "")
-        best_guide, best_score = matches[0]
+        ranked = rank_query(f"{session.problem}\n{payload.note or ''}", k=3)
+        best_guide = ranked["ranked_guides"][0][0] if ranked["ranked_guides"] else None
+        best_score = ranked["confidence"]
 
-        if best_score < CONFIDENCE_THRESHOLD:
+        if ranked["decision"] == "no_match" or best_guide is None:
             session.status = "escalated"
             db.add(db_models.Escalation(
                 session_id=session.id,
@@ -257,8 +270,12 @@ def process_step_result(
                 problem_type=session.problem_type, escalation_required=True,
                 responsible_team=session.responsible_team or "Unassigned – Needs Triage",
                 source=session.source, session_id=session.id, status="escalated",
-                message=INSUFFICIENT_KNOWLEDGE_MESSAGE,
+                message="No guide matched confidently. Top suggestions: " + ", ".join(item["title"] for item in ranked["top3"]),
                 escalation_reason="A different error appeared and no confident match was found.",
+                retriever=ranked["retriever"],
+                decision=ranked["decision"],
+                confidence=ranked["confidence"],
+                top3=[schemas.Top3Guide(**item) for item in ranked["top3"]],
             )
 
         session.guide_id = best_guide.guide_id
@@ -284,6 +301,9 @@ def process_step_result(
             escalation_required=False, source=session.source,
             session_id=session.id, status="in_progress",
             confidence=best_score,
+            retriever=ranked["retriever"],
+            decision=ranked["decision"],
+            top3=[schemas.Top3Guide(**item) for item in ranked["top3"]],
             message="A different error was reported — re-analyzed against the knowledge base.",
             **fields,
         )

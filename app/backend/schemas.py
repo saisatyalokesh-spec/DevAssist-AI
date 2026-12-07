@@ -34,6 +34,12 @@ class MatchAlternative(BaseModel):
     confidence: float
 
 
+class Top3Guide(BaseModel):
+    guide_id: str
+    title: str
+    score: float
+
+
 class AnalysisResponse(BaseModel):
     # spec section 27 core fields
     problem: str
@@ -60,6 +66,9 @@ class AnalysisResponse(BaseModel):
     escalation_reason: str = ""
     message: str = ""                # populated when clarification/escalation is needed
     other_matches: list[MatchAlternative] = []
+    retriever: str = "tfidf"
+    decision: str = "answer"
+    top3: list[Top3Guide] = []
 
 
 class StepResultRequest(BaseModel):

@@ -124,8 +124,6 @@ def main() -> None:
                 ci_text(false_escalation_ci),
                 percent(clarify_rate),
                 percent(oos_abstain),
-                percent(ambiguous_abstain),
-                percent(metrics["ambiguity_rate"]),
                 f"{metrics['latency_p50_ms']:.2f}",
                 f"{metrics['latency_p95_ms']:.2f}",
             ]) + " |"
@@ -133,8 +131,8 @@ def main() -> None:
         sweep_points.append((result_file.stem, metrics["threshold_sweep"]))
 
     lines.extend([
-        "| Result | Retriever | Split | Queries | Answered/Clarify/No-match | Top-1 (95% CI) | Top-3 (95% CI) | Recall@5 | MRR | Answered precision | Coverage | False escalation (95% CI) | Clarify rate | OOS not-answered | Ambiguous not-answered | Ambiguity | p50 ms | p95 ms |",
-        "|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Result | Retriever | Split | Queries | Answered/Clarify/No-match | Top-1 (95% CI) | Top-3 (95% CI) | Recall@5 | MRR | Answered precision | Coverage | False escalation (95% CI) | Clarify rate | OOS not-answered | Ambiguous not-answered | p50 ms | p95 ms |",
+        "|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *table_rows,
         "",
     ])
@@ -213,12 +211,16 @@ def main() -> None:
                     split,
                     item["configuration"],
                     f"{item['target']:.0%}",
-                    str(item["reachable"]),
-                    "-" if not item["reachable"] else f"{item['tau']:.2f}",
-                    "-" if not item["reachable"] else f"{item['top1']:.2%}",
+                    ("not reachable" if item["configuration"] == "tfidf" else str(item["reachable"])),
+                    "-" if item["configuration"] == "tfidf" or not item["reachable"] else f"{item['tau']:.2f}",
+                    "-" if item["configuration"] == "tfidf" or not item["reachable"] else f"{item['top1']:.2%}",
                     "-" if not item["reachable"] else f"{item['mrr']:.3f}",
                     "-" if not item["reachable"] else f"{item['coverage']:.2%}",
-                    "-" if not item["reachable"] else f"{item['answered_precision']:.2%}",
+                    ("-" if item["configuration"] == "tfidf" or not item["reachable"] else (
+                        f"{item['answered_precision']:.2%} ({item.get('correct_answered', 0)}/{item.get('answered_count', 0)}) "
+                        f"[Wilson CI: {wilson_interval(item.get('correct_answered', 0), item.get('answered_count', 0))['low']:.1%}-"
+                        f"{wilson_interval(item.get('correct_answered', 0), item.get('answered_count', 0))['high']:.1%}]"
+                    )),
                     "-" if not item["reachable"] else f"{item['oos_not_answered']:.2%}",
                     "-" if not item["reachable"] else f"{item['ambiguous_not_answered']:.2%}",
                     "-" if not item["reachable"] else f"{item['no_match_rate']:.2%}",
@@ -231,7 +233,8 @@ def main() -> None:
             lines.extend(["", "## Findings", ""])
             lines.append(f"- Hybrid-small and TF-IDF tie on TEST Top-1 at {hybrid_test['top1']:.2%}; hybrid coverage is {hybrid_test['coverage']:.2%} with answered precision {hybrid_test['answered_precision']:.2%}.")
             lines.append(f"- Hybrid-small gains mainly from rejecting uncertain queries: OOS not-answered {hybrid_test['oos_not_answered']:.2%}, ambiguous not-answered {hybrid_test['ambiguous_not_answered']:.2%}.")
-            lines.append("- bge-large is not shipped because its fresh-process memory is substantially above the fast profile budget.")
+            lines.append("- bge-small-en-v1.5 is the shipped model: it stays within the fast 450 MB profile budget.")
+            lines.append("- bge-large-en-v1.5 is not shipped because it substantially exceeds the fast profile budget.")
 
         memory_path = ROOT / "eval" / "FULL_APP_MEMORY.json"
         if memory_path.exists():
@@ -271,6 +274,15 @@ def main() -> None:
         for name, item in experiments["reranker_dev"].items():
             lines.append(f"| {name} | {item.get('reranker_model', '-')} | {item['top1']:.2%} | {item['mrr']:.3f} | {item['latency_p50_ms']:.2f} | {item.get('latency_p95_ms', 0.0):.2f} |")
         lines.extend(["", "Reranker removed from final scope: DEV Top-1 and MRR worsened; standalone/pipeline ranking changed, but quality degraded.", ""])
+
+    lines.extend([
+        "",
+        "## Known limitation: terse queries",
+        "",
+        "A 12-query frozen-hybrid check using 6 DEV short-ambiguous queries and 6 DEV noisy-typo queries answered 4/12 queries (33.33%).",
+        "All 6 short-ambiguous queries returned `no_match`; 4 of 6 noisy-typo queries answered.",
+        "",
+    ])
 
     if dev_sweep_points:
         fig, ax = plt.subplots(figsize=(8, 5))

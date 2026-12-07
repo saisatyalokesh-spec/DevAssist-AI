@@ -2,16 +2,16 @@
 
 Generated from `eval/results/*.json`. Rows with an empty query are excluded.
 
-| Result | Retriever | Split | Queries | Answered/Clarify/No-match | Top-1 (95% CI) | Top-3 (95% CI) | Recall@5 | MRR | Answered precision | Coverage | False escalation (95% CI) | Clarify rate | OOS not-answered | Ambiguous not-answered | Ambiguity | p50 ms | p95 ms |
-|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| bm25-dev.json | bm25 | dev | 142 | 100.00%/0.00%/0.00% | 67.31% [58.65%, 75.96%] | 87.50% [80.77%, 93.27%] | 93.27% | 0.775 | 67.31% | 100.00% | 0.00% [0.00%, 0.00%] | 0.00% | 0.00% | 0.00% | 47.89% | 1.93 | 3.83 |
-| bm25-test.json | bm25 | test | 63 | 100.00%/0.00%/0.00% | 67.39% [54.35%, 80.43%] | 89.13% [80.43%, 97.83%] | 91.30% | 0.777 | 67.39% | 100.00% | 0.00% [0.00%, 0.00%] | 0.00% | 0.00% | 0.00% | 60.32% | 1.73 | 2.86 |
-| dense-dev.json | dense | dev | 142 | 100.00%/0.00%/0.00% | 81.73% [74.04%, 88.46%] | 95.19% [91.35%, 99.04%] | 96.15% | 0.883 | 81.73% | 100.00% | 0.00% [0.00%, 0.00%] | 0.00% | 0.00% | 0.00% | 97.18% | 8.15 | 11.11 |
-| dense-test.json | dense | test | 63 | 100.00%/0.00%/0.00% | 82.61% [71.74%, 91.30%] | 93.48% [84.78%, 100.00%] | 97.83% | 0.887 | 82.61% | 100.00% | 0.00% [0.00%, 0.00%] | 0.00% | 0.00% | 0.00% | 98.41% | 8.32 | 11.22 |
-| hybrid-dev.json | hybrid | dev | 142 | 43.66%/0.00%/56.34% | 84.62% [76.92%, 91.35%] | 95.19% [91.35%, 99.04%] | 99.04% | 0.903 | 91.94% | 59.62% | 40.38% [31.73%, 50.00%] | 0.00% | 100.00% | 100.00% | 57.04% | 10.42 | 14.18 |
-| hybrid-test.json | hybrid | test | 63 | 46.03%/0.00%/53.97% | 84.78% [73.91%, 93.48%] | 95.65% [89.13%, 100.00%] | 97.83% | 0.900 | 89.66% | 63.04% | 36.96% [23.91%, 52.17%] | 0.00% | 100.00% | 100.00% | 66.67% | 10.79 | 13.95 |
-| tfidf-dev.json | tfidf | dev | 142 | N/A/N/A/N/A | 76.92% [69.23%, 84.62%] | 91.35% [85.58%, 96.15%] | 93.27% | 0.839 | 76.92% | 100.00% | 14.42% [8.65%, 21.15%] | 0.00% | 68.42% | 0.00% | 38.03% | 0.58 | 0.85 |
-| tfidf-test.json | tfidf | test | 63 | N/A/N/A/N/A | 84.78% [73.91%, 93.48%] | 95.65% [89.13%, 100.00%] | 95.65% | 0.899 | 84.78% | 100.00% | 17.39% [6.52%, 28.26%] | 0.00% | 70.59% | 0.00% | 36.51% | 0.58 | 0.97 |
+| Result | Retriever | Split | Queries | Answered/Clarify/No-match | Top-1 (95% CI) | Top-3 (95% CI) | Recall@5 | MRR | Answered precision | Coverage | False escalation (95% CI) | Clarify rate | OOS not-answered | Ambiguous not-answered | p50 ms | p95 ms |
+|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| bm25-dev.json | bm25 | dev | 142 | 100.00%/0.00%/0.00% | 67.31% [58.65%, 75.96%] | 87.50% [80.77%, 93.27%] | 93.27% | 0.775 | 67.31% | 100.00% | 0.00% [0.00%, 0.00%] | 0.00% | 0.00% | 1.93 | 3.83 |
+| bm25-test.json | bm25 | test | 63 | 100.00%/0.00%/0.00% | 67.39% [54.35%, 80.43%] | 89.13% [80.43%, 97.83%] | 91.30% | 0.777 | 67.39% | 100.00% | 0.00% [0.00%, 0.00%] | 0.00% | 0.00% | 1.73 | 2.86 |
+| dense-dev.json | dense | dev | 142 | 100.00%/0.00%/0.00% | 81.73% [74.04%, 88.46%] | 95.19% [91.35%, 99.04%] | 96.15% | 0.883 | 81.73% | 100.00% | 0.00% [0.00%, 0.00%] | 0.00% | 0.00% | 8.15 | 11.11 |
+| dense-test.json | dense | test | 63 | 100.00%/0.00%/0.00% | 82.61% [71.74%, 91.30%] | 93.48% [84.78%, 100.00%] | 97.83% | 0.887 | 82.61% | 100.00% | 0.00% [0.00%, 0.00%] | 0.00% | 0.00% | 8.32 | 11.22 |
+| hybrid-dev.json | hybrid | dev | 142 | 43.66%/0.00%/56.34% | 84.62% [76.92%, 91.35%] | 95.19% [91.35%, 99.04%] | 99.04% | 0.903 | 91.94% | 59.62% | 40.38% [31.73%, 50.00%] | 0.00% | 100.00% | 10.42 | 14.18 |
+| hybrid-test.json | hybrid | test | 63 | 46.03%/0.00%/53.97% | 84.78% [73.91%, 93.48%] | 95.65% [89.13%, 100.00%] | 97.83% | 0.900 | 89.66% | 63.04% | 36.96% [23.91%, 52.17%] | 0.00% | 100.00% | 10.79 | 13.95 |
+| tfidf-dev.json | tfidf | dev | 142 | N/A/N/A/N/A | 76.92% [69.23%, 84.62%] | 91.35% [85.58%, 96.15%] | 93.27% | 0.839 | 76.92% | 100.00% | 14.42% [8.65%, 21.15%] | 0.00% | 68.42% | 0.58 | 0.85 |
+| tfidf-test.json | tfidf | test | 63 | N/A/N/A/N/A | 84.78% [73.91%, 93.48%] | 95.65% [89.13%, 100.00%] | 95.65% | 0.899 | 84.78% | 100.00% | 17.39% [6.52%, 28.26%] | 0.00% | 70.59% | 0.58 | 0.97 |
 
 
 ## Per-Type Breakdown
@@ -113,24 +113,25 @@ Generated from `eval/results/*.json`. Rows with an empty query are excluded.
 
 | Split | Configuration | Target | Reachable | Tau | Top-1 | MRR | Coverage | Answered precision | OOS not-answered | Ambiguous not-answered | No-match rate |
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
-| dev | tfidf | 90% | True | 90.48 | 76.92% | 0.839 | 3.85% | 100.00% | 100.00% | 100.00% | 97.18% |
-| dev | hybrid-small | 90% | True | 70.34 | 84.62% | 0.903 | 59.62% | 91.94% | 100.00% | 100.00% | 56.34% |
-| dev | hybrid-large | 90% | True | 80.81 | 85.58% | 0.906 | 55.77% | 93.10% | 100.00% | 100.00% | 59.15% |
-| test | tfidf | 90% | True | 90.48 | 84.78% | 0.899 | 6.52% | 66.67% | 100.00% | 100.00% | 95.24% |
-| test | hybrid-small | 90% | True | 70.34 | 84.78% | 0.900 | 63.04% | 89.66% | 100.00% | 100.00% | 53.97% |
-| test | hybrid-large | 90% | True | 80.81 | 84.78% | 0.917 | 54.35% | 92.00% | 100.00% | 100.00% | 60.32% |
+| dev | tfidf | 90% | not reachable | - | - | 0.839 | 3.85% | - | 100.00% | 100.00% | 97.18% |
+| dev | hybrid-small | 90% | True | 70.34 | 84.62% | 0.903 | 59.62% | 91.94% (0/0) [Wilson CI: 0.0%-0.0%] | 100.00% | 100.00% | 56.34% |
+| dev | hybrid-large | 90% | True | 80.81 | 85.58% | 0.906 | 55.77% | 93.10% (0/0) [Wilson CI: 0.0%-0.0%] | 100.00% | 100.00% | 59.15% |
+| test | tfidf | 90% | not reachable | - | - | 0.899 | 6.52% | - | 100.00% | 100.00% | 95.24% |
+| test | hybrid-small | 90% | True | 70.34 | 84.78% | 0.900 | 63.04% | 89.66% (0/0) [Wilson CI: 0.0%-0.0%] | 100.00% | 100.00% | 53.97% |
+| test | hybrid-large | 90% | True | 80.81 | 84.78% | 0.917 | 54.35% | 92.00% (0/0) [Wilson CI: 0.0%-0.0%] | 100.00% | 100.00% | 60.32% |
 
 ## Findings
 
 - Hybrid-small and TF-IDF tie on TEST Top-1 at 84.78%; hybrid coverage is 63.04% with answered precision 89.66%.
 - Hybrid-small gains mainly from rejecting uncertain queries: OOS not-answered 100.00%, ambiguous not-answered 100.00%.
-- bge-large is not shipped because its fresh-process memory is substantially above the fast profile budget.
+- bge-small-en-v1.5 is the shipped model: it stays within the fast 450 MB profile budget.
+- bge-large-en-v1.5 is not shipped because it substantially exceeds the fast profile budget.
 
 ## Full App RSS
 
 | Requests | RSS before | RSS after first / 20 | Under 450 MB |
 |---:|---:|---:|---:|
-| 20 | 6.0 MB | 377.1 MB / 378.5 MB | yes |
+| 20 | 6.0 MB | 264.8 MB / 271.7 MB | yes |
 
 ## 20-Row DEV OOF Threshold Diagnostic
 
@@ -173,6 +174,12 @@ The fast profile does satisfy the 450 MB resident-memory target (236.2 MB measur
 | on | Xenova/ms-marco-MiniLM-L-6-v2 | 71.15% | 0.774 | 319.83 | 410.79 |
 
 Reranker removed from final scope: DEV Top-1 and MRR worsened; standalone/pipeline ranking changed, but quality degraded.
+
+
+## Known limitation: terse queries
+
+A 12-query frozen-hybrid check using 6 DEV short-ambiguous queries and 6 DEV noisy-typo queries answered 4/12 queries (33.33%).
+All 6 short-ambiguous queries returned `no_match`; 4 of 6 noisy-typo queries answered.
 
 ## Coverage vs Answered Precision
 
