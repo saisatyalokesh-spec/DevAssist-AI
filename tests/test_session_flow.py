@@ -48,14 +48,14 @@ def test_need_info_does_not_advance(client, confident_analysis):
     assert after["steps"][-1]["instruction"] == before_step
 
 
-def test_different_error_requery_remains_confident(client, confident_analysis):
+def test_different_error_switches_to_billing_guide(client, confident_analysis):
     analysis = confident_analysis
 
     response = client.post(
         f"/api/troubleshooting/{analysis['session_id']}/result",
         json={
             "result": "different_error",
-            "note": "payment invoice billing charge card subscription premium not unlocked",
+            "note": "money left the customer card but premium features remain locked",
         },
     )
 
@@ -63,10 +63,10 @@ def test_different_error_requery_remains_confident(client, confident_analysis):
     data = response.json()
     assert data["decision"] == "answer"
     assert data["status"] == "in_progress"
-    assert data["guide_id"] == "API-001"
+    assert data["guide_id"].startswith("BILL-")
 
 
-def test_nonsense_different_error_stays_answered_and_preserves_saved_solution(client, confident_analysis):
+def test_nonsense_different_error_does_not_switch_and_preserves_saved_solution(client, confident_analysis):
     analysis = confident_analysis
     original_guide_id = analysis["guide_id"]
 
@@ -77,8 +77,9 @@ def test_nonsense_different_error_stays_answered_and_preserves_saved_solution(cl
 
     assert response.status_code == 200
     data = response.json()
-    assert data["decision"] == "answer"
+    assert data["decision"] == "no_match"
     assert data["status"] == "in_progress"
+    assert data["guide_id"] == original_guide_id
 
     saved = client.get("/api/saved-solutions").json()
     matching = [item for item in saved if item["session_id"] == analysis["session_id"]]

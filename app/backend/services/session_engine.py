@@ -248,34 +248,90 @@ def process_step_result(
             ),
         )
 
-    # ---- DIFFERENT ERROR: re-run RAG with new context ---------------
+    # ---- DIFFERENT ERROR: re-run RAG with Step 0 note-first logic ----
     if payload.result == "different_error":
-        ranked = rank_query(f"{session.problem}\n{payload.note or ''}", k=3)
-        best_guide = ranked["ranked_guides"][0][0] if ranked["ranked_guides"] else None
-        best_score = ranked["confidence"]
+        note = (payload.note or "").strip()
+        note_ranked = rank_query(note, k=3) if note else rank_query("", k=3)
 
-        if ranked["decision"] == "no_match" or best_guide is None:
-            session.status = "escalated"
-            db.add(db_models.Escalation(
-                session_id=session.id,
-                reason="A different error appeared and no confident match was found.",
-                team=session.responsible_team or "Unassigned – Needs Triage",
-                context={"reported_result": payload.note},
-            ))
-            _upsert_saved_solution(db, session, guide=guide)
+        ranked = note_ranked
+        best_guide = ranked["ranked_guides"][0][0] if ranked["ranked_guides"] else None
+
+        if ranked["decision"] == "answer" and best_guide is not None:
+            if best_guide.guide_id == session.guide_id:
+                ranked = ranked
+            else:
+                pass
+        elif note:
+            combined = f"{note} {note} {note} {session.problem}"
+            combined_ranked = rank_query(combined, k=3)
+            combined_guide = (
+                combined_ranked["ranked_guides"][0][0]
+                if combined_ranked["ranked_guides"] else None
+            )
+            if (
+                combined_ranked["decision"] == "answer"
+                and combined_guide is not None
+                and combined_guide.guide_id != session.guide_id
+            ):
+                ranked = combined_ranked
+                best_guide = combined_guide
+            else:
+                ranked = note_ranked
+                best_guide = _current_guide(engine, session)
+        else:
+            ranked = note_ranked
+            best_guide = _current_guide(engine, session)
+
+        if best_guide is None or ranked["decision"] == "no_match":
+            keep_guide = _current_guide(engine, session)
+            if keep_guide is not None:
+                session.status = "in_progress"
+                session.confidence = keep_guide and session.confidence or ranked["confidence"]
+                _upsert_saved_solution(db, session, guide=keep_guide)
+                db.commit()
+                db.refresh(session)
+                fields = _guide_response_fields(keep_guide)
+                fields["problem_type"] = fields["category"]
+                return schemas.AnalysisResponse(
+                    problem=session.problem,
+                    current_step=(keep_guide.steps[session.current_step_index]
+                                  if keep_guide.steps and session.current_step_index < len(keep_guide.steps)
+                                  else ""),
+                    escalation_required=False,
+                    source=session.source,
+                    session_id=session.id,
+                    status="in_progress",
+                    confidence=ranked["confidence"],
+                    retriever=ranked["retriever"],
+                    decision="no_match",
+                    top3=[schemas.Top3Guide(**item) for item in ranked["top3"]],
+                    message="The reported note was not recognised confidently; continuing with the current guide.",
+                    **fields,
+                )
+
+        if best_guide.guide_id == session.guide_id:
+            session.status = "in_progress"
+            session.confidence = ranked["confidence"]
+            _upsert_saved_solution(db, session, guide=best_guide)
             db.commit()
             db.refresh(session)
+            fields = _guide_response_fields(best_guide)
+            fields["problem_type"] = fields["category"]
             return schemas.AnalysisResponse(
-                problem=session.problem, category=session.category,
-                problem_type=session.problem_type, escalation_required=True,
-                responsible_team=session.responsible_team or "Unassigned – Needs Triage",
-                source=session.source, session_id=session.id, status="escalated",
-                message="No guide matched confidently. Top suggestions: " + ", ".join(item["title"] for item in ranked["top3"]),
-                escalation_reason="A different error appeared and no confident match was found.",
+                problem=session.problem,
+                current_step=(best_guide.steps[session.current_step_index]
+                              if best_guide.steps and session.current_step_index < len(best_guide.steps)
+                              else ""),
+                escalation_required=False,
+                source=session.source,
+                session_id=session.id,
+                status="in_progress",
+                confidence=ranked["confidence"],
                 retriever=ranked["retriever"],
                 decision=ranked["decision"],
-                confidence=ranked["confidence"],
                 top3=[schemas.Top3Guide(**item) for item in ranked["top3"]],
+                message="The reported note remains with the current guide.",
+                **fields,
             )
 
         session.guide_id = best_guide.guide_id
@@ -283,7 +339,7 @@ def process_step_result(
         session.problem_type = best_guide.category
         session.collection = best_guide.collection
         session.responsible_team = best_guide.team
-        session.confidence = best_score
+        session.confidence = ranked["confidence"]
         session.current_step_index = 0
         next_instruction = best_guide.steps[0] if best_guide.steps else ""
         if next_instruction:
@@ -300,7 +356,7 @@ def process_step_result(
             problem=session.problem, current_step=next_instruction,
             escalation_required=False, source=session.source,
             session_id=session.id, status="in_progress",
-            confidence=best_score,
+            confidence=ranked["confidence"],
             retriever=ranked["retriever"],
             decision=ranked["decision"],
             top3=[schemas.Top3Guide(**item) for item in ranked["top3"]],

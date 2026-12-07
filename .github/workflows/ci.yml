@@ -24,6 +24,37 @@ jobs:
       - name: Run pytest
         run: pytest -q
 
+  docker-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t devassist-ai:test .
+
+      - name: Run container
+        run: |
+          docker run -d --name devassist-test -p 10000:10000 devassist-ai:test
+
+      - name: Wait for health and verify API-001 answer
+        run: |
+          for i in {1..60}; do
+            if curl -fsS http://127.0.0.1:10000/api/health >/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:10000/api/health >/dev/null
+          curl -fsS -X POST http://127.0.0.1:10000/api/analyze-text \
+            -H 'Content-Type: application/json' \
+            -d '{"problem":"my API calls keep returning 401 unauthorized because the bearer token may have expired"}' \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["decision"] == "answer", d; assert d["guide_id"] == "API-001", d'
+
+      - name: Stop container
+        if: always()
+        run: docker rm -f devassist-test || true
+
   frontend:
     runs-on: ubuntu-latest
 
