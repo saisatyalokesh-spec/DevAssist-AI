@@ -7,7 +7,9 @@ exist yet, so the server also works correctly on a completely fresh clone.
 """
 
 import json
+import os
 from functools import lru_cache
+from pathlib import Path
 
 from app.backend.config import COMMON_DOC_PATH, COMPLEX_DOC_PATH, GUIDES_CACHE_PATH
 from app.rag.engine import DevAssistEngine
@@ -23,6 +25,17 @@ def get_engine() -> DevAssistEngine:
         return DevAssistEngine.from_guides(guides)
 
     return DevAssistEngine(COMMON_DOC_PATH, COMPLEX_DOC_PATH)
+
+
+def get_active_retriever():
+    from app.rag.retrievers import get_retriever
+    config_path = Path(__file__).resolve().parents[2] / "rag" / "config.json"
+    if config_path.exists():
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        name = os.environ.get("RETRIEVER", config.get("retriever", "hybrid"))
+    else:
+        name = os.environ.get("RETRIEVER", "tfidf")
+    return get_retriever(name, get_engine())
 
 
 def reload_engine() -> DevAssistEngine:

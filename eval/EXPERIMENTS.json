@@ -1,0 +1,104 @@
+{
+  "embedding_models": [
+    {
+      "top1": 0.8846153846153846,
+      "mrr": 0.9278846153846154,
+      "paraphrase_top1": 0.8857142857142857,
+      "latency_p50_ms": 52.78150000231108,
+      "latency_p95_ms": 70.11939999938477,
+      "model": "BAAI/bge-large-en-v1.5"
+    },
+    {
+      "top1": 0.8173076923076923,
+      "mrr": 0.8814102564102563,
+      "paraphrase_top1": 0.7714285714285715,
+      "latency_p50_ms": 7.754199999908451,
+      "latency_p95_ms": 10.748500000772765,
+      "model": "BAAI/bge-small-en-v1.5"
+    },
+    {
+      "top1": 0.8076923076923077,
+      "mrr": 0.8637820512820512,
+      "paraphrase_top1": 0.6285714285714286,
+      "latency_p50_ms": 19.017900001927046,
+      "latency_p95_ms": 24.464300000545336,
+      "model": "BAAI/bge-base-en-v1.5"
+    }
+  ],
+  "selected_embedding_model": "BAAI/bge-large-en-v1.5",
+  "aggregation_grid_dev_mrr": [
+    {
+      "top1": 0.8461538461538461,
+      "mrr": 0.8942307692307693,
+      "paraphrase_top1": 0.7428571428571429,
+      "latency_p50_ms": 10.610799999994924,
+      "latency_p95_ms": 14.182700000674231,
+      "mode": "max_next2"
+    },
+    {
+      "top1": 0.8076923076923077,
+      "mrr": 0.8685897435897437,
+      "paraphrase_top1": 0.7142857142857143,
+      "latency_p50_ms": 11.014100000465987,
+      "latency_p95_ms": 14.908500001183711,
+      "mode": "max"
+    },
+    {
+      "top1": 0.7692307692307693,
+      "mrr": 0.8493589743589745,
+      "paraphrase_top1": 0.6571428571428571,
+      "latency_p50_ms": 10.700500002712943,
+      "latency_p95_ms": 15.134599998418707,
+      "mode": "mean_top2"
+    },
+    {
+      "top1": 0.6730769230769231,
+      "mrr": 0.7868589743589745,
+      "paraphrase_top1": 0.5428571428571428,
+      "latency_p50_ms": 11.273399999481626,
+      "latency_p95_ms": 15.532999997958541,
+      "mode": "softmax"
+    }
+  ],
+  "reranker_dev": {
+    "off": {
+      "top1": 0.8461538461538461,
+      "mrr": 0.8942307692307693,
+      "paraphrase_top1": 0.7428571428571429,
+      "latency_p50_ms": 11.311499998555519,
+      "latency_p95_ms": 19.601399999373825,
+      "mode": "off"
+    },
+    "on": {
+      "top1": 0.7115384615384616,
+      "mrr": 0.7740384615384616,
+      "paraphrase_top1": 0.45714285714285713,
+      "latency_p50_ms": 319.8335999986739,
+      "latency_p95_ms": 410.78940000079456,
+      "mode": "on",
+      "reranker_model": "Xenova/ms-marco-MiniLM-L-6-v2"
+    }
+  },
+  "profiles": {
+    "fast": {
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "resident_mb": 236.2109375,
+      "cold_start_seconds": 0.15626479999991716,
+      "under_450_mb": true,
+      "rss_before_import_mb": 19.5859375,
+      "rss_after_load_mb": 233.67578125,
+      "rss_after_20_queries_mb": 236.2109375,
+      "download_size_mb": 64.068922996521
+    },
+    "quality": {
+      "embedding_model": "BAAI/bge-large-en-v1.5",
+      "resident_mb": 1378.3046875,
+      "cold_start_seconds": 2.043577999997069,
+      "under_450_mb": false,
+      "rss_before_import_mb": 19.62109375,
+      "rss_after_load_mb": 1383.296875,
+      "rss_after_20_queries_mb": 1378.3046875,
+      "download_size_mb": 1275.60635471344
+    }
+  }
+}

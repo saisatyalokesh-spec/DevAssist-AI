@@ -35,6 +35,11 @@ DATABASE_URL = os.environ.get(
     "DATABASE_URL", f"sqlite:///{(BASE_DIR / 'devassist.db').as_posix()}"
 )
 
+RETRIEVER = os.environ.get("RETRIEVER", "tfidf").strip().lower()
+if RETRIEVER not in ("tfidf", "bm25", "dense", "hybrid"):
+    RETRIEVER = "tfidf"
+EMBEDDING_MODEL = os.environ.get("EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5")
+
 CORS_ORIGINS = os.environ.get(
     "CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
 ).split(",")

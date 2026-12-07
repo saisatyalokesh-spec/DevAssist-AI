@@ -1,0 +1,120 @@
+{
+  "dev": [
+    {
+      "configuration": "tfidf",
+      "tau": 90.47602908848916,
+      "top1": 0.7692307692307693,
+      "mrr": 0.8392628205128205,
+      "coverage": 0.038461538461538464,
+      "answered_precision": 1.0,
+      "answered_precision_ci": {
+        "point": 1.0,
+        "low": 0.5100999795960008,
+        "high": 1.0
+      },
+      "unnecessary_cllarify_proxy": 0.0,
+      "oos_not_answered": 1.0,
+      "ambiguous_not_answered": 1.0,
+      "no_match_rate": 0.971830985915493,
+      "target": 0.9,
+      "reachable": true
+    },
+    {
+      "configuration": "hybrid-small",
+      "tau": 70.33680609892704,
+      "top1": 0.8461538461538461,
+      "mrr": 0.9033653846153846,
+      "coverage": 0.5961538461538461,
+      "answered_precision": 0.9193548387096774,
+      "answered_precision_ci": {
+        "point": 0.9193548387096774,
+        "low": 0.824712077925188,
+        "high": 0.9650621681441662
+      },
+      "unnecessary_cllarify_proxy": 0.0,
+      "oos_not_answered": 1.0,
+      "ambiguous_not_answered": 1.0,
+      "no_match_rate": 0.5633802816901409,
+      "target": 0.9,
+      "reachable": true
+    },
+    {
+      "configuration": "hybrid-large",
+      "tau": 80.81401500909884,
+      "top1": 0.8557692307692307,
+      "mrr": 0.9060897435897436,
+      "coverage": 0.5576923076923077,
+      "answered_precision": 0.9310344827586207,
+      "answered_precision_ci": {
+        "point": 0.9310344827586207,
+        "low": 0.8356610516539494,
+        "high": 0.9728561924018316
+      },
+      "unnecessary_cllarify_proxy": 0.0,
+      "oos_not_answered": 1.0,
+      "ambiguous_not_answered": 1.0,
+      "no_match_rate": 0.5915492957746479,
+      "target": 0.9,
+      "reachable": true
+    }
+  ],
+  "test": [
+    {
+      "configuration": "tfidf",
+      "tau": 90.47602908848916,
+      "top1": 0.8478260869565217,
+      "mrr": 0.8985507246376813,
+      "coverage": 0.06521739130434782,
+      "answered_precision": 0.6666666666666666,
+      "answered_precision_ci": {
+        "point": 0.6666666666666666,
+        "low": 0.2076549551264879,
+        "high": 0.9385096847238394
+      },
+      "unnecessary_cllarify_proxy": 0.0,
+      "oos_not_answered": 1.0,
+      "ambiguous_not_answered": 1.0,
+      "no_match_rate": 0.9523809523809523,
+      "target": 0.9,
+      "reachable": true
+    },
+    {
+      "configuration": "hybrid-small",
+      "tau": 70.33680609892704,
+      "top1": 0.8478260869565217,
+      "mrr": 0.9003623188405797,
+      "coverage": 0.6304347826086957,
+      "answered_precision": 0.896551724137931,
+      "answered_precision_ci": {
+        "point": 0.896551724137931,
+        "low": 0.7361455275293085,
+        "high": 0.9641857596186989
+      },
+      "unnecessary_cllarify_proxy": 0.0,
+      "oos_not_answered": 1.0,
+      "ambiguous_not_answered": 1.0,
+      "no_match_rate": 0.5396825396825397,
+      "target": 0.9,
+      "reachable": true
+    },
+    {
+      "configuration": "hybrid-large",
+      "tau": 80.81401500909884,
+      "top1": 0.8478260869565217,
+      "mrr": 0.9166666666666666,
+      "coverage": 0.5434782608695652,
+      "answered_precision": 0.92,
+      "answered_precision_ci": {
+        "point": 0.92,
+        "low": 0.7503348787704218,
+        "high": 0.977780066308908
+      },
+      "unnecessary_cllarify_proxy": 0.0,
+      "oos_not_answered": 1.0,
+      "ambiguous_not_answered": 1.0,
+      "no_match_rate": 0.6031746031746031,
+      "target": 0.9,
+      "reachable": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "profiles": [
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "rss_before_import_mb": 19.5859375,
+      "rss_after_load_mb": 233.67578125,
+      "rss_after_20_queries_mb": 236.2109375,
+      "cold_start_seconds": 0.15626479999991716,
+      "download_size_mb": 64.068922996521
+    },
+    {
+      "model": "BAAI/bge-large-en-v1.5",
+      "rss_before_import_mb": 19.62109375,
+      "rss_after_load_mb": 1383.296875,
+      "rss_after_20_queries_mb": 1378.3046875,
+      "cold_start_seconds": 2.043577999997069,
+      "download_size_mb": 1275.60635471344
+    }
+  ]
+}
