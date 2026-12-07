@@ -1,206 +1,206 @@
 id,query,expected_guide_id,type,split
-G001-1,,API-001,clean,dev
-G003-1,,API-003,clean,dev
-G004-1,,API-004,clean,dev
-G005-1,,API-005,clean,dev
-G008-1,,APP-003,clean,dev
-G009-1,,APP-004,clean,dev
-G011-1,,AUTH-001,clean,dev
-G012-1,,AUTH-002,clean,dev
-G013-1,,AUTH-003,clean,dev
-G014-1,,AUTH-004,clean,dev
-G015-1,,AUTH-005,clean,dev
-G016-1,,BILL-001,clean,dev
-G017-1,,BILL-002,clean,dev
-G018-1,,BILL-003,clean,dev
-G019-1,,CONFIG-001,clean,dev
-G023-1,,CONFIG-005,clean,dev
-G024-1,,DATA-001,clean,dev
-G025-1,,DATA-002,clean,dev
-G026-1,,DATA-003,clean,dev
-G027-1,,DATA-004,clean,dev
-G028-1,,DATA-005,clean,dev
-G029-1,,NOTIF-001,clean,dev
-G030-1,,REP-001,clean,dev
-G031-1,,REP-002,clean,dev
-G032-1,,REP-003,clean,dev
-G033-1,,REP-004,clean,dev
-G034-1,,REP-005,clean,dev
-G035-1,,WORK-001,clean,dev
-G036-1,,COMP-001,clean,dev
-G037-1,,COMP-002,clean,dev
-G039-1,,COMP-004,clean,dev
-G040-1,,COMP-005,clean,dev
-G044-1,,COMP-009,clean,dev
-G048-1,,COMP-013,clean,dev
-G049-1,,COMP-014,clean,dev
-G002-1,,API-002,clean,test
-G006-1,,APP-001,clean,test
-G007-1,,APP-002,clean,test
-G010-1,,APP-005,clean,test
-G020-1,,CONFIG-002,clean,test
-G021-1,,CONFIG-003,clean,test
-G022-1,,CONFIG-004,clean,test
-G038-1,,COMP-003,clean,test
-G041-1,,COMP-006,clean,test
-G042-1,,COMP-007,clean,test
-G043-1,,COMP-008,clean,test
-G045-1,,COMP-010,clean,test
-G046-1,,COMP-011,clean,test
-G047-1,,COMP-012,clean,test
-G050-1,,COMP-015,clean,test
-G001-2,,API-001,paraphrase,dev
-G002-2,,API-002,paraphrase,dev
-G004-2,,API-004,paraphrase,dev
-G005-2,,API-005,paraphrase,dev
-G006-2,,APP-001,paraphrase,dev
-G007-2,,APP-002,paraphrase,dev
-G009-2,,APP-004,paraphrase,dev
-G010-2,,APP-005,paraphrase,dev
-G011-2,,AUTH-001,paraphrase,dev
-G013-2,,AUTH-003,paraphrase,dev
-G014-2,,AUTH-004,paraphrase,dev
-G015-2,,AUTH-005,paraphrase,dev
-G018-2,,BILL-003,paraphrase,dev
-G020-2,,CONFIG-002,paraphrase,dev
-G021-2,,CONFIG-003,paraphrase,dev
-G023-2,,CONFIG-005,paraphrase,dev
-G024-2,,DATA-001,paraphrase,dev
-G025-2,,DATA-002,paraphrase,dev
-G027-2,,DATA-004,paraphrase,dev
-G028-2,,DATA-005,paraphrase,dev
-G029-2,,NOTIF-001,paraphrase,dev
-G030-2,,REP-001,paraphrase,dev
-G033-2,,REP-004,paraphrase,dev
-G036-2,,COMP-001,paraphrase,dev
-G037-2,,COMP-002,paraphrase,dev
-G038-2,,COMP-003,paraphrase,dev
-G039-2,,COMP-004,paraphrase,dev
-G040-2,,COMP-005,paraphrase,dev
-G042-2,,COMP-007,paraphrase,dev
-G043-2,,COMP-008,paraphrase,dev
-G044-2,,COMP-009,paraphrase,dev
-G045-2,,COMP-010,paraphrase,dev
-G046-2,,COMP-011,paraphrase,dev
-G048-2,,COMP-013,paraphrase,dev
-G050-2,,COMP-015,paraphrase,dev
-G003-2,,API-003,paraphrase,test
-G008-2,,APP-003,paraphrase,test
-G012-2,,AUTH-002,paraphrase,test
-G016-2,,BILL-001,paraphrase,test
-G017-2,,BILL-002,paraphrase,test
-G019-2,,CONFIG-001,paraphrase,test
-G022-2,,CONFIG-004,paraphrase,test
-G026-2,,DATA-003,paraphrase,test
-G031-2,,REP-002,paraphrase,test
-G032-2,,REP-003,paraphrase,test
-G034-2,,REP-005,paraphrase,test
-G035-2,,WORK-001,paraphrase,test
-G041-2,,COMP-006,paraphrase,test
-G047-2,,COMP-012,paraphrase,test
-G049-2,,COMP-014,paraphrase,test
-G001-3,,API-001,noisy_typo,dev
-G003-3,,API-003,noisy_typo,dev
-G007-3,,APP-002,noisy_typo,dev
-G011-3,,AUTH-001,noisy_typo,dev
-G013-3,,AUTH-003,noisy_typo,dev
-G017-3,,BILL-002,noisy_typo,dev
-G019-3,,CONFIG-001,noisy_typo,dev
-G023-3,,CONFIG-005,noisy_typo,dev
-G025-3,,DATA-002,noisy_typo,dev
-G027-3,,DATA-004,noisy_typo,dev
-G029-3,,NOTIF-001,noisy_typo,dev
-G031-3,,REP-002,noisy_typo,dev
-G033-3,,REP-004,noisy_typo,dev
-G039-3,,COMP-004,noisy_typo,dev
-G043-3,,COMP-008,noisy_typo,dev
-G045-3,,COMP-010,noisy_typo,dev
-G047-3,,COMP-012,noisy_typo,dev
-G005-3,,API-005,noisy_typo,test
-G009-3,,APP-004,noisy_typo,test
-G015-3,,AUTH-005,noisy_typo,test
-G021-3,,CONFIG-003,noisy_typo,test
-G035-3,,WORK-001,noisy_typo,test
-G037-3,,COMP-002,noisy_typo,test
-G041-3,,COMP-006,noisy_typo,test
-G049-3,,COMP-014,noisy_typo,test
-SA-001,,,short_ambiguous,dev
-SA-004,,,short_ambiguous,dev
-SA-006,,,short_ambiguous,dev
-SA-007,,,short_ambiguous,dev
-SA-008,,,short_ambiguous,dev
-SA-009,,,short_ambiguous,dev
-SA-012,,,short_ambiguous,dev
-SA-014,,,short_ambiguous,dev
-SA-015,,,short_ambiguous,dev
-SA-016,,,short_ambiguous,dev
-SA-017,,,short_ambiguous,dev
-SA-018,,,short_ambiguous,dev
-SA-019,,,short_ambiguous,dev
-SA-020,,,short_ambiguous,dev
-SA-022,,,short_ambiguous,dev
-SA-023,,,short_ambiguous,dev
-SA-025,,,short_ambiguous,dev
-SA-002,,,short_ambiguous,test
-SA-003,,,short_ambiguous,test
-SA-005,,,short_ambiguous,test
-SA-010,,,short_ambiguous,test
-SA-011,,,short_ambiguous,test
-SA-013,,,short_ambiguous,test
-SA-021,,,short_ambiguous,test
-SA-024,,,short_ambiguous,test
-G004-3,,API-004,multi_symptom,dev
-G010-3,,APP-005,multi_symptom,dev
-G014-3,,AUTH-004,multi_symptom,dev
-G016-3,,BILL-001,multi_symptom,dev
-G018-3,,BILL-003,multi_symptom,dev
-G020-3,,CONFIG-002,multi_symptom,dev
-G022-3,,CONFIG-004,multi_symptom,dev
-G024-3,,DATA-001,multi_symptom,dev
-G028-3,,DATA-005,multi_symptom,dev
-G030-3,,REP-001,multi_symptom,dev
-G032-3,,REP-003,multi_symptom,dev
-G036-3,,COMP-001,multi_symptom,dev
-G038-3,,COMP-003,multi_symptom,dev
-G040-3,,COMP-005,multi_symptom,dev
-G046-3,,COMP-011,multi_symptom,dev
-G048-3,,COMP-013,multi_symptom,dev
-G050-3,,COMP-015,multi_symptom,dev
-G002-3,,API-002,multi_symptom,test
-G006-3,,APP-001,multi_symptom,test
-G008-3,,APP-003,multi_symptom,test
-G012-3,,AUTH-002,multi_symptom,test
-G026-3,,DATA-003,multi_symptom,test
-G034-3,,REP-005,multi_symptom,test
-G042-3,,COMP-007,multi_symptom,test
-G044-3,,COMP-009,multi_symptom,test
-OOS-001,,,out_of_scope,dev
-OOS-003,,,out_of_scope,dev
-OOS-004,,,out_of_scope,dev
-OOS-007,,,out_of_scope,dev
-OOS-008,,,out_of_scope,dev
-OOS-009,,,out_of_scope,dev
-OOS-010,,,out_of_scope,dev
-OOS-011,,,out_of_scope,dev
-OOS-012,,,out_of_scope,dev
-OOS-013,,,out_of_scope,dev
-OOS-014,,,out_of_scope,dev
-OOS-015,,,out_of_scope,dev
-OOS-016,,,out_of_scope,dev
-OOS-017,,,out_of_scope,dev
-OOS-019,,,out_of_scope,dev
-OOS-020,,,out_of_scope,dev
-OOS-022,,,out_of_scope,dev
-OOS-025,,,out_of_scope,dev
-OOS-026,,,out_of_scope,dev
-OOS-027,,,out_of_scope,dev
-OOS-030,,,out_of_scope,dev
-OOS-002,,,out_of_scope,test
-OOS-005,,,out_of_scope,test
-OOS-006,,,out_of_scope,test
-OOS-018,,,out_of_scope,test
-OOS-021,,,out_of_scope,test
-OOS-023,,,out_of_scope,test
-OOS-024,,,out_of_scope,test
-OOS-028,,,out_of_scope,test
-OOS-029,,,out_of_scope,test
+G001-1,Our API calls keep coming back 401 Unauthorized even though they worked yesterday.,API-001,clean,dev
+G003-1,A valid POST to the orders API returns a 500 Internal Server Error with no details.,API-003,clean,dev
+G004-1,API requests hang for a long time and then fail with a gateway timeout.,API-004,clean,dev
+G005-1,Our CRM integration shows disconnected and no data is syncing from the platform.,API-005,clean,dev
+G008-1,"Clicking the bulk-assign button does nothing, no message and no result.",APP-003,clean,dev
+G009-1,The mobile app closes by itself when the user opens the profile screen.,APP-004,clean,dev
+G011-1,The customer enters the right email and password but the login says invalid credentials.,AUTH-001,clean,dev
+G012-1,User clicked forgot password but never received the reset email.,AUTH-002,clean,dev
+G013-1,Users keep getting logged out after a few minutes with a session expired message.,AUTH-003,clean,dev
+G014-1,A user logs in fine but gets permission denied when opening the analytics page.,AUTH-004,clean,dev
+G015-1,SSO login redirects to our identity provider and then fails with a SAML error.,AUTH-005,clean,dev
+G016-1,The customer's card payment was declined when renewing the subscription.,BILL-001,clean,dev
+G017-1,"The customer paid for the upgrade and the charge shows on their bank statement, but the account is still on the old plan.",BILL-002,clean,dev
+G018-1,The invoice charges more than the customer expected after the renewal.,BILL-003,clean,dev
+G019-1,Outgoing emails from the platform are bouncing after the customer changed their SMTP settings.,CONFIG-001,clean,dev
+G023-1,The auto-assign rule is set up but assigns tickets to the wrong team.,CONFIG-005,clean,dev
+G024-1,Changes made in the mobile app are not showing up in the web app.,DATA-001,clean,dev
+G025-1,My CSV import failed with an error pointing at row 45.,DATA-002,clean,dev
+G026-1,"Exporting more than 10,000 rows fails with export could not be completed.",DATA-003,clean,dev
+G027-1,The same customer appears three times in the contact list after the last sync.,DATA-004,clean,dev
+G028-1,A customer record that exists in the source system can't be found anywhere in the platform.,DATA-005,clean,dev
+G029-1,The customer never received the confirmation email even though the event happened and spam is empty.,NOTIF-001,clean,dev
+G030-1,Report generation stays on Processing forever and never finishes.,REP-001,clean,dev
+G031-1,The report is ready but clicking download does nothing.,REP-002,clean,dev
+G032-1,Exporting the report to PDF works but the Excel export fails.,REP-003,clean,dev
+G033-1,The report totals don't match the customer's own records.,REP-004,clean,dev
+G034-1,The weekly scheduled report didn't arrive on Monday morning.,REP-005,clean,dev
+G035-1,The workflow that should send a welcome message doesn't fire when a new user signs up.,WORK-001,clean,dev
+G036-1,The export feature works for Maria but not for her colleague on the same account.,COMP-001,clean,dev
+G037-1,Some API calls to the customers endpoint succeed while similar ones fail.,COMP-002,clean,dev
+G039-1,The sync job says completed but only part of the records made it across.,COMP-004,clean,dev
+G040-1,Several different customers say their dashboards are failing to load right now.,COMP-005,clean,dev
+G044-1,The integration works in the sandbox but fails when pointed at production.,COMP-009,clean,dev
+G048-1,Some users on the account receive the notification and others don't.,COMP-013,clean,dev
+G049-1,The feature stopped working right after yesterday's release.,COMP-014,clean,dev
+G002-1,API request authenticates fine but returns 403 Forbidden on the invoices endpoint.,API-002,clean,test
+G006-1,The dashboard shows an error banner and some widgets never load.,APP-001,clean,test
+G007-1,The settings page is blank and never finishes loading while the rest of the app works.,APP-002,clean,test
+G010-1,Prices on screen show in the wrong currency format but the stored data is correct.,APP-005,clean,test
+G020-1,The user's notification settings are turned on but they get no alerts.,CONFIG-002,clean,test
+G021-1,"After the admin changed roles, some team members lost access to a feature they need.",CONFIG-003,clean,test
+G022-1,Reports show times in the wrong timezone since the workspace region was changed.,CONFIG-004,clean,test
+G038-1,The integration stopped working right after the customer regenerated their API key.,COMP-003,clean,test
+G041-1,Customers say the whole application feels slow today.,COMP-006,clean,test
+G042-1,SSO works for most staff but a few employees can't sign in.,COMP-007,clean,test
+G043-1,The webhook was delivered successfully but the record was never updated.,COMP-008,clean,test
+G045-1,The customer's issue we fixed last month has come back.,COMP-010,clean,test
+G046-1,Payment succeeded in Stripe but the customer's subscription status didn't update.,COMP-011,clean,test
+G047-1,The report total differs from the numbers in the customer's own system.,COMP-012,clean,test
+G050-1,The customer is seeing a strange behaviour we have never encountered before and none of our usual steps help.,COMP-015,clean,test
+G001-2,The server says our credentials aren't valid on every request we send to its endpoints.,API-001,paraphrase,dev
+G002-2,We can reach most of the API with our token but one resource refuses us saying we aren't allowed.,API-002,paraphrase,dev
+G004-2,Calls to the service just sit there waiting and eventually give up without any answer.,API-004,paraphrase,dev
+G005-2,The connection to the customer's Salesforce stopped passing information back and forth after their vendor changed something.,API-005,paraphrase,dev
+G006-2,When the customer opens their home analytics screen half the tiles spin forever and one shows a failure notice.,APP-001,paraphrase,dev
+G007-2,"One screen in the web app just shows a white screen, everything else opens normally.",APP-002,paraphrase,dev
+G009-2,The app keeps shutting down on its own while a customer is using it.,APP-004,paraphrase,dev
+G010-2,"What the customer sees is garbled or doesn't match their records, although the underlying figures are fine.",APP-005,paraphrase,dev
+G011-2,A user can't get into their account no matter what they type on the sign-in form.,AUTH-001,paraphrase,dev
+G013-2,The app throws the customer back to the sign-in page repeatedly while they are in the middle of working.,AUTH-003,paraphrase,dev
+G014-2,The customer can sign in but a menu item they used to see has disappeared and access is refused.,AUTH-004,paraphrase,dev
+G015-2,Signing in through the company's corporate login portal never completes and the user ends up with an error.,AUTH-005,paraphrase,dev
+G018-2,A customer is questioning a line on their bill for an add-on they don't recognise.,BILL-003,paraphrase,dev
+G020-2,"A customer says they never get pings for events that should alert them, even though the preferences look enabled.",CONFIG-002,paraphrase,dev
+G021-2,The account owner reorganised user groups and now people can't reach things they should have.,CONFIG-003,paraphrase,dev
+G023-2,A feature behaves differently than the customer intended after they changed one of its options.,CONFIG-005,paraphrase,dev
+G024-2,Two connected systems have drifted apart and the status indicator says the update is stalled.,DATA-001,paraphrase,dev
+G025-2,Uploading the customer list stopped halfway and some entries were turned away.,DATA-002,paraphrase,dev
+G027-2,Our data now contains repeated copies of entries that should be unique.,DATA-004,paraphrase,dev
+G028-2,An item the customer knows they added has vanished and a search returns nothing.,DATA-005,paraphrase,dev
+G029-2,An expected message from the platform simply isn't showing up in the customer's inbox.,NOTIF-001,paraphrase,dev
+G030-2,The customer asked for a report and after a long wait nothing is produced and no message appears.,REP-001,paraphrase,dev
+G033-2,The numbers in the downloaded summary look off compared to what the customer expects.,REP-004,paraphrase,dev
+G036-2,One person in the organisation can use a function normally while another with the same plan can't.,COMP-001,paraphrase,dev
+G037-2,Part of the integration's requests go through fine and others of the same kind get rejected.,COMP-002,paraphrase,dev
+G038-2,"Everything was fine until the customer changed their credentials, and now connections are being refused.",COMP-003,paraphrase,dev
+G039-2,"The transfer finished with no complaints, yet the counts on both sides differ.",COMP-004,paraphrase,dev
+G040-2,A wave of unrelated accounts is reporting the same broken home screen at the same time.,COMP-005,paraphrase,dev
+G042-2,"In the same company, the corporate login accepts some people and rejects others.",COMP-007,paraphrase,dev
+G043-2,The platform confirms it got the event yet nothing downstream happened.,COMP-008,paraphrase,dev
+G044-2,"Same code, no changes: it passes in testing and breaks in the live environment.",COMP-009,paraphrase,dev
+G045-2,A problem that was closed as resolved is happening again.,COMP-010,paraphrase,dev
+G046-2,The payment processor shows the charge as paid yet our system still says unpaid.,COMP-011,paraphrase,dev
+G048-2,"Within one team, a few people get the alert and the rest never do.",COMP-013,paraphrase,dev
+G050-2,A brand new kind of problem that doesn't resemble any known issue.,COMP-015,paraphrase,dev
+G003-2,Our correctly formatted request makes the server blow up and we only get a generic failure message back.,API-003,paraphrase,test
+G008-2,A function the customer used last week now silently does nothing when they try to use it.,APP-003,paraphrase,test
+G012-2,"Trying to choose a new password failed, the link we sent says it has expired.",AUTH-002,paraphrase,test
+G016-2,Trying to pay for the plan failed even though the same card has worked before.,BILL-001,paraphrase,test
+G017-2,Money has left the customer's card yet their premium features remain locked.,BILL-002,paraphrase,test
+G019-2,The customer can no longer send mail through the system since they edited their mail server details.,CONFIG-001,paraphrase,test
+G022-2,"Several features act oddly after the account's default settings were edited, and no error is shown.",CONFIG-004,paraphrase,test
+G026-2,The customer tries to pull their data out of the system into a file but it dies partway.,DATA-003,paraphrase,test
+G031-2,A finished report file comes down broken or incomplete when the customer saves it.,REP-002,paraphrase,test
+G032-2,Turning a finished report into a spreadsheet file errors out on large ones.,REP-003,paraphrase,test
+G034-2,An automatic recurring summary the customer set up has stopped showing up when expected.,REP-005,paraphrase,test
+G035-2,A rule the customer built to run automatically never kicks in even though its condition is met.,WORK-001,paraphrase,test
+G041-2,"Lots of users are complaining that everything takes forever to respond, not just one page.",COMP-006,paraphrase,test
+G047-2,Figures in the platform's summary don't agree with the customer's source of truth.,COMP-012,paraphrase,test
+G049-2,"Since the latest update this function is broken, though everything else is fine.",COMP-014,paraphrase,test
+G001-3,api keps returnin 401 unauthorised on all requets,API-001,noisy_typo,dev
+G003-3,"post to orders endpoint gives 500 error evry time, payload is fine",API-003,noisy_typo,dev
+G007-3,billing page wont load just white screen,APP-002,noisy_typo,dev
+G011-3,cant login says invalid credentails but password is right,AUTH-001,noisy_typo,dev
+G013-3,keeps loging me out evry few minutes session expired,AUTH-003,noisy_typo,dev
+G017-3,paid already but account still shows free plan features locked,BILL-002,noisy_typo,dev
+G019-3,cant send emails smtp authentication error since we changd settings,CONFIG-001,noisy_typo,dev
+G023-3,feature setting changed and now it dosent behave like i configured,CONFIG-005,noisy_typo,dev
+G025-3,csv imprt fails error on row 12 column email,DATA-002,noisy_typo,dev
+G027-3,contacts duplicted after integration sync same record twice,DATA-004,noisy_typo,dev
+G029-3,not recieving the alert email checked spam nothing,NOTIF-001,noisy_typo,dev
+G031-3,report downlod button dont work nothing happens,REP-002,noisy_typo,dev
+G033-3,report numbers wrong totals dont match our records since last week,REP-004,noisy_typo,dev
+G039-3,sync shows complete but some records are missing in target,COMP-004,noisy_typo,dev
+G043-3,webhook recieved ok but no action happens no update,COMP-008,noisy_typo,dev
+G045-3,same issue is back again after we closed the ticket,COMP-010,noisy_typo,dev
+G047-3,report data doesnt match our source system totals differ,COMP-012,noisy_typo,dev
+G005-3,slack integraton stoped working shows error status,API-005,noisy_typo,test
+G009-3,app crashs and relaods when i open reports tab on phone,APP-004,noisy_typo,test
+G015-3,sso login fails after redirect to okta gives saml error,AUTH-005,noisy_typo,test
+G021-3,admin changed user roles now half my team cant open the module,CONFIG-003,noisy_typo,test
+G035-3,automation not triggring when status changes no error,WORK-001,noisy_typo,test
+G037-3,some api requests work others fail same endpoint random,COMP-002,noisy_typo,test
+G041-3,app is very slow for many customers evrything lagging,COMP-006,noisy_typo,test
+G049-3,feature broke after the update was released yesterday,COMP-014,noisy_typo,test
+SA-001,not working,,short_ambiguous,dev
+SA-004,it's broken,,short_ambiguous,dev
+SA-006,can't access,,short_ambiguous,dev
+SA-007,something is wrong,,short_ambiguous,dev
+SA-008,failed,,short_ambiguous,dev
+SA-009,issue with my account,,short_ambiguous,dev
+SA-012,problem,,short_ambiguous,dev
+SA-014,stuck,,short_ambiguous,dev
+SA-015,customer complaint,,short_ambiguous,dev
+SA-016,urgent please fix,,short_ambiguous,dev
+SA-017,app issue,,short_ambiguous,dev
+SA-018,it stopped,,short_ambiguous,dev
+SA-019,unable to proceed,,short_ambiguous,dev
+SA-020,weird behaviour,,short_ambiguous,dev
+SA-022,since this morning,,short_ambiguous,dev
+SA-023,access issue,,short_ambiguous,dev
+SA-025,unexpected result,,short_ambiguous,dev
+SA-002,error,,short_ambiguous,test
+SA-003,help,,short_ambiguous,test
+SA-005,slow,,short_ambiguous,test
+SA-010,doesn't load,,short_ambiguous,test
+SA-011,wrong data,,short_ambiguous,test
+SA-013,not showing,,short_ambiguous,test
+SA-021,need support,,short_ambiguous,test
+SA-024,keeps happening,,short_ambiguous,test
+G004-3,"Requests to the search endpoint time out after about 60 seconds, and it gets worse with large payloads.",API-004,multi_symptom,dev
+G010-3,"Dates show in the wrong format and accented names appear garbled on screen, but the stored values look correct.",APP-005,multi_symptom,dev
+G014-3,"Permission denied on the finance section and the menu entry is gone, which started after their role was changed.",AUTH-004,multi_symptom,dev
+G016-3,"Card was declined at renewal, and a second attempt gave a processing timeout after a long delay.",BILL-001,multi_symptom,dev
+G018-3,"The invoice has the wrong total and shows an add-on they never ordered, after they changed plans last month.",BILL-003,multi_symptom,dev
+G020-3,"Email alerts work but push and in-app ones don't arrive, even with every setting switched on.",CONFIG-002,multi_symptom,dev
+G022-3,Invoices use the wrong currency and report timestamps are off by hours after someone changed the workspace region.,CONFIG-004,multi_symptom,dev
+G024-3,"Sync is stuck and the status shows failed, and edits only come across in one direction.",DATA-001,multi_symptom,dev
+G028-3,"A batch of contacts from last night's import is gone, and a transaction that exists in their CRM can't be found either.",DATA-005,multi_symptom,dev
+G030-3,"The generate button spins, the status stays processing for hours, and no error is displayed.",REP-001,multi_symptom,dev
+G032-3,"CSV export breaks on rows with special characters, and big reports fail to export to Excel altogether.",REP-003,multi_symptom,dev
+G036-3,"Same account and plan: the feature works for one user and errors for another, while the rest of the team is unaffected.",COMP-001,multi_symptom,dev
+G038-3,"After rotating the key the integration stopped, the old secret is still in their config, and requests now return auth errors.",COMP-003,multi_symptom,dev
+G040-3,"Many customers report dashboard errors since this morning, starting right after the latest deployment.",COMP-005,multi_symptom,dev
+G046-3,"Payment shows successful at the provider, the subscription wasn't updated, and no webhook delivery was logged for it.",COMP-011,multi_symptom,dev
+G048-3,"Only certain users get the alerts while teammates get none, and the account-level setting is enabled.",COMP-013,multi_symptom,dev
+G050-3,"Odd new issue, symptoms match nothing we've documented, and the usual fixes for similar problems haven't worked.",COMP-015,multi_symptom,dev
+G002-3,"Token works for other endpoints but the reports endpoint gives 403, and the customer says it started after they changed their plan.",API-002,multi_symptom,test
+G006-3,"Widgets on the home screen spin forever and a red error banner shows at the top, only for this one customer.",APP-001,multi_symptom,test
+G008-3,"The bulk-assign button does nothing when clicked, it worked until a few days ago, and the rest of the app is fine.",APP-003,multi_symptom,test
+G012-3,"Reset email arrives late and the link says invalid, and the new password is rejected afterwards.",AUTH-002,multi_symptom,test
+G026-3,"The export button does nothing for large datasets, and smaller ones produce a file that is cut off.",DATA-003,multi_symptom,test
+G034-3,"The scheduled report missed its run time and no error shows, and it happened on two separate occasions.",REP-005,multi_symptom,test
+G042-3,"Some users in the org fail SSO with an error while colleagues succeed, and the SSO configuration looks active.",COMP-007,multi_symptom,test
+G044-3,"It works in sandbox, fails in production with errors, and the customer insists they changed nothing between environments.",COMP-009,multi_symptom,test
+OOS-001,my printer is offline,,out_of_scope,dev
+OOS-003,what is the weather in Melbourne tomorrow,,out_of_scope,dev
+OOS-004,reset my Netflix password,,out_of_scope,dev
+OOS-007,how to train a neural network with pytorch,,out_of_scope,dev
+OOS-008,my wifi keeps disconnecting at home,,out_of_scope,dev
+OOS-009,recommend a good laptop for gaming,,out_of_scope,dev
+OOS-010,write a poem about autumn,,out_of_scope,dev
+OOS-011,set up a VPN on my phone,,out_of_scope,dev
+OOS-012,docker container exits with code 137,,out_of_scope,dev
+OOS-013,how do I change the oil in my car,,out_of_scope,dev
+OOS-014,translate good morning to french,,out_of_scope,dev
+OOS-015,Windows blue screen after an update,,out_of_scope,dev
+OOS-016,what's the capital of Australia,,out_of_scope,dev
+OOS-017,how do I merge two git branches,,out_of_scope,dev
+OOS-019,optimise a slow SQL query with indexes,,out_of_scope,dev
+OOS-020,book a flight to Sydney,,out_of_scope,dev
+OOS-022,the office printer prints blank pages,,out_of_scope,dev
+OOS-025,my Spotify keeps crashing,,out_of_scope,dev
+OOS-026,set up two factor authentication on my Google account,,out_of_scope,dev
+OOS-027,how to lose weight fast,,out_of_scope,dev
+OOS-030,VPN gives error 809,,out_of_scope,dev
+OOS-002,how do I bake sourdough bread,,out_of_scope,test
+OOS-005,configure Kubernetes ingress with TLS,,out_of_scope,test
+OOS-006,excel vlookup returns N/A,,out_of_scope,test
+OOS-018,my Zoom camera is not detected,,out_of_scope,test
+OOS-021,Outlook calendar not syncing with my iPhone,,out_of_scope,test
+OOS-023,create a React component with useState,,out_of_scope,test
+OOS-024,how much does the iPhone 16 cost,,out_of_scope,test
+OOS-028,AWS S3 bucket access denied,,out_of_scope,test
+OOS-029,tell me a joke,,out_of_scope,test

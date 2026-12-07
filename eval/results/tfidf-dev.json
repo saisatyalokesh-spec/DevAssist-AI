@@ -1,0 +1,3531 @@
+{
+  "retriever": "tfidf",
+  "split": "dev",
+  "queries_evaluated": 142,
+  "metrics": {
+    "top1": 0.7692307692307693,
+    "top3": 0.9134615384615384,
+    "recall5": 0.9326923076923077,
+    "mrr": 0.8392628205128205,
+    "out_of_scope_abstain_rate": 0.6842105263157895,
+    "false_escalation_rate": 0.14423076923076922,
+    "ambiguity_rate": 0.38028169014084506,
+    "latency_p50_ms": 0.5791500007035211,
+    "latency_p95_ms": 0.8507900005497502,
+    "per_type": {
+      "clean": {
+        "count": 35,
+        "top1": 0.9428571428571428,
+        "top3": 0.9714285714285714,
+        "recall5": 0.9714285714285714,
+        "mrr": 0.9571428571428572,
+        "false_escalation_rate": 0.02857142857142857,
+        "abstain_rate": 0.0
+      },
+      "multi_symptom": {
+        "count": 17,
+        "top1": 0.8823529411764706,
+        "top3": 1.0,
+        "recall5": 1.0,
+        "mrr": 0.9411764705882353,
+        "false_escalation_rate": 0.0,
+        "abstain_rate": 0.0
+      },
+      "noisy_typo": {
+        "count": 17,
+        "top1": 0.8235294117647058,
+        "top3": 1.0,
+        "recall5": 1.0,
+        "mrr": 0.9019607843137255,
+        "false_escalation_rate": 0.058823529411764705,
+        "abstain_rate": 0.0
+      },
+      "out_of_scope": {
+        "count": 21,
+        "top1": 0.0,
+        "top3": 0.0,
+        "recall5": 0.0,
+        "mrr": 0.0,
+        "false_escalation_rate": 0.0,
+        "abstain_rate": 0.8095238095238095
+      },
+      "paraphrase": {
+        "count": 35,
+        "top1": 0.5142857142857142,
+        "top3": 0.7714285714285715,
+        "recall5": 0.8285714285714286,
+        "mrr": 0.6414285714285715,
+        "false_escalation_rate": 0.37142857142857144,
+        "abstain_rate": 0.0
+      },
+      "short_ambiguous": {
+        "count": 17,
+        "top1": 0.0,
+        "top3": 0.0,
+        "recall5": 0.0,
+        "mrr": 0.0,
+        "false_escalation_rate": 0.0,
+        "abstain_rate": 0.5294117647058824
+      }
+    },
+    "in_scope_count": 104,
+    "out_of_scope_count": 38,
+    "threshold_sweep": [
+      {
+        "threshold": 0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "threshold": 1,
+        "precision": 1.0,
+        "recall": 0.34210526315789475
+      },
+      {
+        "threshold": 2,
+        "precision": 1.0,
+        "recall": 0.34210526315789475
+      },
+      {
+        "threshold": 3,
+        "precision": 1.0,
+        "recall": 0.34210526315789475
+      },
+      {
+        "threshold": 4,
+        "precision": 1.0,
+        "recall": 0.34210526315789475
+      },
+      {
+        "threshold": 5,
+        "precision": 0.9285714285714286,
+        "recall": 0.34210526315789475
+      },
+      {
+        "threshold": 6,
+        "precision": 0.8125,
+        "recall": 0.34210526315789475
+      },
+      {
+        "threshold": 7,
+        "precision": 0.8235294117647058,
+        "recall": 0.3684210526315789
+      },
+      {
+        "threshold": 8,
+        "precision": 0.782608695652174,
+        "recall": 0.47368421052631576
+      },
+      {
+        "threshold": 9,
+        "precision": 0.6785714285714286,
+        "recall": 0.5
+      },
+      {
+        "threshold": 10,
+        "precision": 0.6333333333333333,
+        "recall": 0.5
+      },
+      {
+        "threshold": 11,
+        "precision": 0.6176470588235294,
+        "recall": 0.5526315789473685
+      },
+      {
+        "threshold": 12,
+        "precision": 0.6341463414634146,
+        "recall": 0.6842105263157895
+      },
+      {
+        "threshold": 13,
+        "precision": 0.5957446808510638,
+        "recall": 0.7368421052631579
+      },
+      {
+        "threshold": 14,
+        "precision": 0.58,
+        "recall": 0.7631578947368421
+      },
+      {
+        "threshold": 15,
+        "precision": 0.5172413793103449,
+        "recall": 0.7894736842105263
+      },
+      {
+        "threshold": 16,
+        "precision": 0.5245901639344263,
+        "recall": 0.8421052631578947
+      },
+      {
+        "threshold": 17,
+        "precision": 0.5072463768115942,
+        "recall": 0.9210526315789473
+      },
+      {
+        "threshold": 18,
+        "precision": 0.5068493150684932,
+        "recall": 0.9736842105263158
+      },
+      {
+        "threshold": 19,
+        "precision": 0.47435897435897434,
+        "recall": 0.9736842105263158
+      },
+      {
+        "threshold": 20,
+        "precision": 0.4567901234567901,
+        "recall": 0.9736842105263158
+      },
+      {
+        "threshold": 21,
+        "precision": 0.43023255813953487,
+        "recall": 0.9736842105263158
+      },
+      {
+        "threshold": 22,
+        "precision": 0.4157303370786517,
+        "recall": 0.9736842105263158
+      },
+      {
+        "threshold": 23,
+        "precision": 0.4111111111111111,
+        "recall": 0.9736842105263158
+      },
+      {
+        "threshold": 24,
+        "precision": 0.4065934065934066,
+        "recall": 0.9736842105263158
+      },
+      {
+        "threshold": 25,
+        "precision": 0.38144329896907214,
+        "recall": 0.9736842105263158
+      },
+      {
+        "threshold": 26,
+        "precision": 0.37,
+        "recall": 0.9736842105263158
+      },
+      {
+        "threshold": 27,
+        "precision": 0.3523809523809524,
+        "recall": 0.9736842105263158
+      },
+      {
+        "threshold": 28,
+        "precision": 0.3425925925925926,
+        "recall": 0.9736842105263158
+      },
+      {
+        "threshold": 29,
+        "precision": 0.3333333333333333,
+        "recall": 0.9736842105263158
+      },
+      {
+        "threshold": 30,
+        "precision": 0.3274336283185841,
+        "recall": 0.9736842105263158
+      },
+      {
+        "threshold": 31,
+        "precision": 0.3162393162393162,
+        "recall": 0.9736842105263158
+      },
+      {
+        "threshold": 32,
+        "precision": 0.30833333333333335,
+        "recall": 0.9736842105263158
+      },
+      {
+        "threshold": 33,
+        "precision": 0.29838709677419356,
+        "recall": 0.9736842105263158
+      },
+      {
+        "threshold": 34,
+        "precision": 0.2992125984251969,
+        "recall": 1.0
+      },
+      {
+        "threshold": 35,
+        "precision": 0.296875,
+        "recall": 1.0
+      },
+      {
+        "threshold": 36,
+        "precision": 0.29457364341085274,
+        "recall": 1.0
+      },
+      {
+        "threshold": 37,
+        "precision": 0.2900763358778626,
+        "recall": 1.0
+      },
+      {
+        "threshold": 38,
+        "precision": 0.2814814814814815,
+        "recall": 1.0
+      },
+      {
+        "threshold": 39,
+        "precision": 0.2773722627737226,
+        "recall": 1.0
+      },
+      {
+        "threshold": 40,
+        "precision": 0.2773722627737226,
+        "recall": 1.0
+      },
+      {
+        "threshold": 41,
+        "precision": 0.2773722627737226,
+        "recall": 1.0
+      },
+      {
+        "threshold": 42,
+        "precision": 0.2773722627737226,
+        "recall": 1.0
+      },
+      {
+        "threshold": 43,
+        "precision": 0.2753623188405797,
+        "recall": 1.0
+      },
+      {
+        "threshold": 44,
+        "precision": 0.2733812949640288,
+        "recall": 1.0
+      },
+      {
+        "threshold": 45,
+        "precision": 0.2714285714285714,
+        "recall": 1.0
+      },
+      {
+        "threshold": 46,
+        "precision": 0.2714285714285714,
+        "recall": 1.0
+      },
+      {
+        "threshold": 47,
+        "precision": 0.2695035460992908,
+        "recall": 1.0
+      },
+      {
+        "threshold": 48,
+        "precision": 0.2695035460992908,
+        "recall": 1.0
+      },
+      {
+        "threshold": 49,
+        "precision": 0.2676056338028169,
+        "recall": 1.0
+      },
+      {
+        "threshold": 50,
+        "precision": 0.2676056338028169,
+        "recall": 1.0
+      },
+      {
+        "threshold": 51,
+        "precision": 0.2676056338028169,
+        "recall": 1.0
+      },
+      {
+        "threshold": 52,
+        "precision": 0.2676056338028169,
+        "recall": 1.0
+      },
+      {
+        "threshold": 53,
+        "precision": 0.2676056338028169,
+        "recall": 1.0
+      },
+      {
+        "threshold": 54,
+        "precision": 0.2676056338028169,
+        "recall": 1.0
+      },
+      {
+        "threshold": 55,
+        "precision": 0.2676056338028169,
+        "recall": 1.0
+      },
+      {
+        "threshold": 56,
+        "precision": 0.2676056338028169,
+        "recall": 1.0
+      },
+      {
+        "threshold": 57,
+        "precision": 0.2676056338028169,
+        "recall": 1.0
+      },
+      {
+        "threshold": 58,
+        "precision": 0.2676056338028169,
+        "recall": 1.0
+      },
+      {
+        "threshold": 59,
+        "precision": 0.2676056338028169,
+        "recall": 1.0
+      },
+      {
+        "threshold": 60,
+        "precision": 0.2676056338028169,
+        "recall": 1.0
+      }
+    ],
+    "threshold": 12.0
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "threshold": 1,
+      "precision": 1.0,
+      "recall": 0.34210526315789475
+    },
+    {
+      "threshold": 2,
+      "precision": 1.0,
+      "recall": 0.34210526315789475
+    },
+    {
+      "threshold": 3,
+      "precision": 1.0,
+      "recall": 0.34210526315789475
+    },
+    {
+      "threshold": 4,
+      "precision": 1.0,
+      "recall": 0.34210526315789475
+    },
+    {
+      "threshold": 5,
+      "precision": 0.9285714285714286,
+      "recall": 0.34210526315789475
+    },
+    {
+      "threshold": 6,
+      "precision": 0.8125,
+      "recall": 0.34210526315789475
+    },
+    {
+      "threshold": 7,
+      "precision": 0.8235294117647058,
+      "recall": 0.3684210526315789
+    },
+    {
+      "threshold": 8,
+      "precision": 0.782608695652174,
+      "recall": 0.47368421052631576
+    },
+    {
+      "threshold": 9,
+      "precision": 0.6785714285714286,
+      "recall": 0.5
+    },
+    {
+      "threshold": 10,
+      "precision": 0.6333333333333333,
+      "recall": 0.5
+    },
+    {
+      "threshold": 11,
+      "precision": 0.6176470588235294,
+      "recall": 0.5526315789473685
+    },
+    {
+      "threshold": 12,
+      "precision": 0.6341463414634146,
+      "recall": 0.6842105263157895
+    },
+    {
+      "threshold": 13,
+      "precision": 0.5957446808510638,
+      "recall": 0.7368421052631579
+    },
+    {
+      "threshold": 14,
+      "precision": 0.58,
+      "recall": 0.7631578947368421
+    },
+    {
+      "threshold": 15,
+      "precision": 0.5172413793103449,
+      "recall": 0.7894736842105263
+    },
+    {
+      "threshold": 16,
+      "precision": 0.5245901639344263,
+      "recall": 0.8421052631578947
+    },
+    {
+      "threshold": 17,
+      "precision": 0.5072463768115942,
+      "recall": 0.9210526315789473
+    },
+    {
+      "threshold": 18,
+      "precision": 0.5068493150684932,
+      "recall": 0.9736842105263158
+    },
+    {
+      "threshold": 19,
+      "precision": 0.47435897435897434,
+      "recall": 0.9736842105263158
+    },
+    {
+      "threshold": 20,
+      "precision": 0.4567901234567901,
+      "recall": 0.9736842105263158
+    },
+    {
+      "threshold": 21,
+      "precision": 0.43023255813953487,
+      "recall": 0.9736842105263158
+    },
+    {
+      "threshold": 22,
+      "precision": 0.4157303370786517,
+      "recall": 0.9736842105263158
+    },
+    {
+      "threshold": 23,
+      "precision": 0.4111111111111111,
+      "recall": 0.9736842105263158
+    },
+    {
+      "threshold": 24,
+      "precision": 0.4065934065934066,
+      "recall": 0.9736842105263158
+    },
+    {
+      "threshold": 25,
+      "precision": 0.38144329896907214,
+      "recall": 0.9736842105263158
+    },
+    {
+      "threshold": 26,
+      "precision": 0.37,
+      "recall": 0.9736842105263158
+    },
+    {
+      "threshold": 27,
+      "precision": 0.3523809523809524,
+      "recall": 0.9736842105263158
+    },
+    {
+      "threshold": 28,
+      "precision": 0.3425925925925926,
+      "recall": 0.9736842105263158
+    },
+    {
+      "threshold": 29,
+      "precision": 0.3333333333333333,
+      "recall": 0.9736842105263158
+    },
+    {
+      "threshold": 30,
+      "precision": 0.3274336283185841,
+      "recall": 0.9736842105263158
+    },
+    {
+      "threshold": 31,
+      "precision": 0.3162393162393162,
+      "recall": 0.9736842105263158
+    },
+    {
+      "threshold": 32,
+      "precision": 0.30833333333333335,
+      "recall": 0.9736842105263158
+    },
+    {
+      "threshold": 33,
+      "precision": 0.29838709677419356,
+      "recall": 0.9736842105263158
+    },
+    {
+      "threshold": 34,
+      "precision": 0.2992125984251969,
+      "recall": 1.0
+    },
+    {
+      "threshold": 35,
+      "precision": 0.296875,
+      "recall": 1.0
+    },
+    {
+      "threshold": 36,
+      "precision": 0.29457364341085274,
+      "recall": 1.0
+    },
+    {
+      "threshold": 37,
+      "precision": 0.2900763358778626,
+      "recall": 1.0
+    },
+    {
+      "threshold": 38,
+      "precision": 0.2814814814814815,
+      "recall": 1.0
+    },
+    {
+      "threshold": 39,
+      "precision": 0.2773722627737226,
+      "recall": 1.0
+    },
+    {
+      "threshold": 40,
+      "precision": 0.2773722627737226,
+      "recall": 1.0
+    },
+    {
+      "threshold": 41,
+      "precision": 0.2773722627737226,
+      "recall": 1.0
+    },
+    {
+      "threshold": 42,
+      "precision": 0.2773722627737226,
+      "recall": 1.0
+    },
+    {
+      "threshold": 43,
+      "precision": 0.2753623188405797,
+      "recall": 1.0
+    },
+    {
+      "threshold": 44,
+      "precision": 0.2733812949640288,
+      "recall": 1.0
+    },
+    {
+      "threshold": 45,
+      "precision": 0.2714285714285714,
+      "recall": 1.0
+    },
+    {
+      "threshold": 46,
+      "precision": 0.2714285714285714,
+      "recall": 1.0
+    },
+    {
+      "threshold": 47,
+      "precision": 0.2695035460992908,
+      "recall": 1.0
+    },
+    {
+      "threshold": 48,
+      "precision": 0.2695035460992908,
+      "recall": 1.0
+    },
+    {
+      "threshold": 49,
+      "precision": 0.2676056338028169,
+      "recall": 1.0
+    },
+    {
+      "threshold": 50,
+      "precision": 0.2676056338028169,
+      "recall": 1.0
+    },
+    {
+      "threshold": 51,
+      "precision": 0.2676056338028169,
+      "recall": 1.0
+    },
+    {
+      "threshold": 52,
+      "precision": 0.2676056338028169,
+      "recall": 1.0
+    },
+    {
+      "threshold": 53,
+      "precision": 0.2676056338028169,
+      "recall": 1.0
+    },
+    {
+      "threshold": 54,
+      "precision": 0.2676056338028169,
+      "recall": 1.0
+    },
+    {
+      "threshold": 55,
+      "precision": 0.2676056338028169,
+      "recall": 1.0
+    },
+    {
+      "threshold": 56,
+      "precision": 0.2676056338028169,
+      "recall": 1.0
+    },
+    {
+      "threshold": 57,
+      "precision": 0.2676056338028169,
+      "recall": 1.0
+    },
+    {
+      "threshold": 58,
+      "precision": 0.2676056338028169,
+      "recall": 1.0
+    },
+    {
+      "threshold": 59,
+      "precision": 0.2676056338028169,
+      "recall": 1.0
+    },
+    {
+      "threshold": 60,
+      "precision": 0.2676056338028169,
+      "recall": 1.0
+    }
+  ],
+  "results": [
+    {
+      "id": "G001-1",
+      "query_type": "clean",
+      "expected_guide_id": "API-001",
+      "ranked_ids": [
+        "API-001",
+        "API-002",
+        "COMP-002",
+        "API-003",
+        "API-004"
+      ],
+      "top_score": 36.2,
+      "margin": 29.300000000000004,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G003-1",
+      "query_type": "clean",
+      "expected_guide_id": "API-003",
+      "ranked_ids": [
+        "API-003",
+        "API-004",
+        "AUTH-002",
+        "COMP-014",
+        "API-001"
+      ],
+      "top_score": 48.1,
+      "margin": 43.6,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G004-1",
+      "query_type": "clean",
+      "expected_guide_id": "API-004",
+      "ranked_ids": [
+        "API-004",
+        "COMP-002",
+        "APP-001",
+        "BILL-001",
+        "REP-001"
+      ],
+      "top_score": 36.4,
+      "margin": 19.9,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G005-1",
+      "query_type": "clean",
+      "expected_guide_id": "API-005",
+      "ranked_ids": [
+        "API-005",
+        "COMP-003",
+        "COMP-012",
+        "DATA-001",
+        "APP-001"
+      ],
+      "top_score": 38.1,
+      "margin": 31.5,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G008-1",
+      "query_type": "clean",
+      "expected_guide_id": "APP-003",
+      "ranked_ids": [
+        "APP-003",
+        "REP-002",
+        "DATA-003",
+        "CONFIG-003",
+        "CONFIG-005"
+      ],
+      "top_score": 18.5,
+      "margin": 10.8,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G009-1",
+      "query_type": "clean",
+      "expected_guide_id": "APP-004",
+      "ranked_ids": [
+        "APP-004",
+        "COMP-001",
+        "CONFIG-002",
+        "CONFIG-003",
+        "AUTH-003"
+      ],
+      "top_score": 20.7,
+      "margin": 12.5,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G011-1",
+      "query_type": "clean",
+      "expected_guide_id": "AUTH-001",
+      "ranked_ids": [
+        "AUTH-001",
+        "AUTH-002",
+        "COMP-003",
+        "CONFIG-001",
+        "AUTH-005"
+      ],
+      "top_score": 37.9,
+      "margin": 21.4,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G012-1",
+      "query_type": "clean",
+      "expected_guide_id": "AUTH-002",
+      "ranked_ids": [
+        "AUTH-002",
+        "CONFIG-002",
+        "AUTH-001",
+        "NOTIF-001",
+        "REP-002"
+      ],
+      "top_score": 31.2,
+      "margin": 19.1,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G013-1",
+      "query_type": "clean",
+      "expected_guide_id": "AUTH-003",
+      "ranked_ids": [
+        "AUTH-003",
+        "COMP-001",
+        "COMP-013",
+        "COMP-007",
+        "CONFIG-003"
+      ],
+      "top_score": 38.5,
+      "margin": 30.3,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G014-1",
+      "query_type": "clean",
+      "expected_guide_id": "AUTH-004",
+      "ranked_ids": [
+        "AUTH-004",
+        "CONFIG-003",
+        "COMP-001",
+        "APP-004",
+        "API-002"
+      ],
+      "top_score": 26.7,
+      "margin": 18.0,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G015-1",
+      "query_type": "clean",
+      "expected_guide_id": "AUTH-005",
+      "ranked_ids": [
+        "AUTH-005",
+        "COMP-007",
+        "AUTH-001",
+        "COMP-011",
+        "API-005"
+      ],
+      "top_score": 43.1,
+      "margin": 12.200000000000003,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G016-1",
+      "query_type": "clean",
+      "expected_guide_id": "BILL-001",
+      "ranked_ids": [
+        "BILL-001",
+        "BILL-002",
+        "COMP-011",
+        "AUTH-004",
+        "API-005"
+      ],
+      "top_score": 34.3,
+      "margin": 19.099999999999998,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G017-1",
+      "query_type": "clean",
+      "expected_guide_id": "BILL-002",
+      "ranked_ids": [
+        "BILL-002",
+        "BILL-003",
+        "BILL-001",
+        "COMP-003",
+        "COMP-011"
+      ],
+      "top_score": 35.1,
+      "margin": 24.400000000000002,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G018-1",
+      "query_type": "clean",
+      "expected_guide_id": "BILL-003",
+      "ranked_ids": [
+        "BILL-003",
+        "BILL-001",
+        "DATA-005",
+        "CONFIG-002",
+        "NOTIF-001"
+      ],
+      "top_score": 19.0,
+      "margin": 13.9,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G019-1",
+      "query_type": "clean",
+      "expected_guide_id": "CONFIG-001",
+      "ranked_ids": [
+        "CONFIG-001",
+        "CONFIG-005",
+        "CONFIG-004",
+        "DATA-001",
+        "API-005"
+      ],
+      "top_score": 32.7,
+      "margin": 26.6,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G023-1",
+      "query_type": "clean",
+      "expected_guide_id": "CONFIG-005",
+      "ranked_ids": [
+        "CONFIG-004",
+        "AUTH-004",
+        "CONFIG-003",
+        "APP-005",
+        "DATA-002"
+      ],
+      "top_score": 5.8,
+      "margin": 1.2000000000000002,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "clean"
+    },
+    {
+      "id": "G024-1",
+      "query_type": "clean",
+      "expected_guide_id": "DATA-001",
+      "ranked_ids": [
+        "APP-004",
+        "DATA-001",
+        "CONFIG-002",
+        "APP-002",
+        "COMP-009"
+      ],
+      "top_score": 17.8,
+      "margin": 7.9,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "type": "clean"
+    },
+    {
+      "id": "G025-1",
+      "query_type": "clean",
+      "expected_guide_id": "DATA-002",
+      "ranked_ids": [
+        "DATA-002",
+        "REP-003",
+        "DATA-005",
+        "DATA-004",
+        "CONFIG-001"
+      ],
+      "top_score": 21.2,
+      "margin": 12.0,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G026-1",
+      "query_type": "clean",
+      "expected_guide_id": "DATA-003",
+      "ranked_ids": [
+        "DATA-003",
+        "REP-003",
+        "COMP-004",
+        "DATA-002",
+        "DATA-004"
+      ],
+      "top_score": 37.0,
+      "margin": 24.8,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G027-1",
+      "query_type": "clean",
+      "expected_guide_id": "DATA-004",
+      "ranked_ids": [
+        "DATA-004",
+        "DATA-005",
+        "DATA-001",
+        "API-004",
+        "COMP-004"
+      ],
+      "top_score": 24.3,
+      "margin": 16.6,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G028-1",
+      "query_type": "clean",
+      "expected_guide_id": "DATA-005",
+      "ranked_ids": [
+        "DATA-005",
+        "DATA-004",
+        "COMP-012",
+        "REP-004",
+        "COMP-004"
+      ],
+      "top_score": 27.6,
+      "margin": 16.6,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G029-1",
+      "query_type": "clean",
+      "expected_guide_id": "NOTIF-001",
+      "ranked_ids": [
+        "NOTIF-001",
+        "CONFIG-002",
+        "COMP-008",
+        "AUTH-002",
+        "CONFIG-001"
+      ],
+      "top_score": 29.3,
+      "margin": 16.5,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G030-1",
+      "query_type": "clean",
+      "expected_guide_id": "REP-001",
+      "ranked_ids": [
+        "REP-001",
+        "REP-002",
+        "REP-005",
+        "REP-004",
+        "COMP-012"
+      ],
+      "top_score": 32.5,
+      "margin": 20.2,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G031-1",
+      "query_type": "clean",
+      "expected_guide_id": "REP-002",
+      "ranked_ids": [
+        "REP-002",
+        "APP-003",
+        "REP-005",
+        "REP-004",
+        "REP-001"
+      ],
+      "top_score": 26.9,
+      "margin": 16.599999999999998,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G032-1",
+      "query_type": "clean",
+      "expected_guide_id": "REP-003",
+      "ranked_ids": [
+        "REP-003",
+        "DATA-003",
+        "COMP-001",
+        "REP-001",
+        "REP-005"
+      ],
+      "top_score": 30.6,
+      "margin": 13.600000000000001,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G033-1",
+      "query_type": "clean",
+      "expected_guide_id": "REP-004",
+      "ranked_ids": [
+        "REP-004",
+        "COMP-004",
+        "APP-005",
+        "COMP-012",
+        "DATA-004"
+      ],
+      "top_score": 33.7,
+      "margin": 17.500000000000004,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G034-1",
+      "query_type": "clean",
+      "expected_guide_id": "REP-005",
+      "ranked_ids": [
+        "REP-005",
+        "REP-001",
+        "REP-004",
+        "COMP-012",
+        "REP-003"
+      ],
+      "top_score": 44.2,
+      "margin": 38.5,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G035-1",
+      "query_type": "clean",
+      "expected_guide_id": "WORK-001",
+      "ranked_ids": [
+        "WORK-001",
+        "CONFIG-001",
+        "COMP-001",
+        "CONFIG-003",
+        "AUTH-003"
+      ],
+      "top_score": 14.0,
+      "margin": 6.0,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G036-1",
+      "query_type": "clean",
+      "expected_guide_id": "COMP-001",
+      "ranked_ids": [
+        "COMP-001",
+        "DATA-003",
+        "REP-003",
+        "APP-003",
+        "COMP-009"
+      ],
+      "top_score": 28.8,
+      "margin": 13.200000000000001,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G037-1",
+      "query_type": "clean",
+      "expected_guide_id": "COMP-002",
+      "ranked_ids": [
+        "COMP-002",
+        "COMP-005",
+        "API-004",
+        "COMP-006",
+        "API-002"
+      ],
+      "top_score": 28.8,
+      "margin": 19.700000000000003,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G039-1",
+      "query_type": "clean",
+      "expected_guide_id": "COMP-004",
+      "ranked_ids": [
+        "COMP-004",
+        "DATA-001",
+        "DATA-003",
+        "DATA-004",
+        "DATA-005"
+      ],
+      "top_score": 30.9,
+      "margin": 17.099999999999998,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G040-1",
+      "query_type": "clean",
+      "expected_guide_id": "COMP-005",
+      "ranked_ids": [
+        "COMP-005",
+        "COMP-006",
+        "APP-001",
+        "COMP-002",
+        "APP-002"
+      ],
+      "top_score": 21.5,
+      "margin": 11.4,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G044-1",
+      "query_type": "clean",
+      "expected_guide_id": "COMP-009",
+      "ranked_ids": [
+        "COMP-009",
+        "COMP-001",
+        "COMP-003",
+        "COMP-002",
+        "COMP-007"
+      ],
+      "top_score": 46.6,
+      "margin": 41.0,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G048-1",
+      "query_type": "clean",
+      "expected_guide_id": "COMP-013",
+      "ranked_ids": [
+        "COMP-013",
+        "NOTIF-001",
+        "COMP-007",
+        "CONFIG-002",
+        "COMP-001"
+      ],
+      "top_score": 42.6,
+      "margin": 33.900000000000006,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G049-1",
+      "query_type": "clean",
+      "expected_guide_id": "COMP-014",
+      "ranked_ids": [
+        "COMP-014",
+        "APP-003",
+        "CONFIG-005",
+        "COMP-003",
+        "AUTH-004"
+      ],
+      "top_score": 30.9,
+      "margin": 21.2,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "clean"
+    },
+    {
+      "id": "G001-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "API-001",
+      "ranked_ids": [
+        "API-003",
+        "CONFIG-001",
+        "API-002",
+        "API-004",
+        "AUTH-001"
+      ],
+      "top_score": 14.0,
+      "margin": 3.9000000000000004,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G002-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "API-002",
+      "ranked_ids": [
+        "API-002",
+        "API-001",
+        "COMP-002",
+        "COMP-003",
+        "AUTH-003"
+      ],
+      "top_score": 16.8,
+      "margin": 0.8000000000000007,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G004-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "API-004",
+      "ranked_ids": [
+        "COMP-005",
+        "APP-003",
+        "API-004",
+        "COMP-002",
+        "CONFIG-005"
+      ],
+      "top_score": 5.6,
+      "margin": 1.1999999999999993,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G005-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "API-005",
+      "ranked_ids": [
+        "API-004",
+        "COMP-014",
+        "CONFIG-001",
+        "CONFIG-005",
+        "AUTH-004"
+      ],
+      "top_score": 9.9,
+      "margin": 4.6000000000000005,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G006-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "APP-001",
+      "ranked_ids": [
+        "APP-001",
+        "AUTH-001",
+        "DATA-003",
+        "API-005",
+        "APP-002"
+      ],
+      "top_score": 8.7,
+      "margin": 2.499999999999999,
+      "abstained": true,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G007-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "APP-002",
+      "ranked_ids": [
+        "APP-002",
+        "APP-004",
+        "APP-001",
+        "APP-003",
+        "APP-005"
+      ],
+      "top_score": 9.7,
+      "margin": 0.09999999999999964,
+      "abstained": true,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G009-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "APP-004",
+      "ranked_ids": [
+        "APP-004",
+        "AUTH-005",
+        "CONFIG-002",
+        "APP-003",
+        "COMP-007"
+      ],
+      "top_score": 8.3,
+      "margin": 0.6000000000000005,
+      "abstained": true,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G010-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "APP-005",
+      "ranked_ids": [
+        "APP-005",
+        "COMP-012",
+        "DATA-004",
+        "CONFIG-005",
+        "REP-004"
+      ],
+      "top_score": 11.9,
+      "margin": 0.5999999999999996,
+      "abstained": true,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G011-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "AUTH-001",
+      "ranked_ids": [
+        "COMP-001",
+        "AUTH-001",
+        "COMP-013",
+        "COMP-007",
+        "CONFIG-003"
+      ],
+      "top_score": 16.3,
+      "margin": 4.200000000000001,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G013-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "AUTH-003",
+      "ranked_ids": [
+        "APP-002",
+        "CONFIG-002",
+        "APP-004",
+        "AUTH-005",
+        "AUTH-003"
+      ],
+      "top_score": 7.7,
+      "margin": 0.20000000000000018,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 1.0,
+      "mrr": 0.2,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G014-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "AUTH-004",
+      "ranked_ids": [
+        "AUTH-004",
+        "BILL-003",
+        "BILL-002",
+        "AUTH-005",
+        "CONFIG-003"
+      ],
+      "top_score": 22.6,
+      "margin": 15.8,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G015-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "AUTH-005",
+      "ranked_ids": [
+        "AUTH-001",
+        "AUTH-005",
+        "COMP-007",
+        "AUTH-003",
+        "REP-001"
+      ],
+      "top_score": 18.1,
+      "margin": 4.400000000000002,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G018-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "BILL-003",
+      "ranked_ids": [
+        "BILL-003",
+        "COMP-004",
+        "COMP-007",
+        "REP-004",
+        "NOTIF-001"
+      ],
+      "top_score": 19.7,
+      "margin": 12.0,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G020-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "CONFIG-002",
+      "ranked_ids": [
+        "CONFIG-002",
+        "NOTIF-001",
+        "COMP-001",
+        "COMP-009",
+        "COMP-013"
+      ],
+      "top_score": 18.1,
+      "margin": 10.400000000000002,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G021-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "CONFIG-003",
+      "ranked_ids": [
+        "COMP-001",
+        "CONFIG-003",
+        "COMP-013",
+        "AUTH-001",
+        "AUTH-004"
+      ],
+      "top_score": 21.1,
+      "margin": 5.600000000000001,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G023-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "CONFIG-005",
+      "ranked_ids": [
+        "COMP-001",
+        "CONFIG-005",
+        "APP-003",
+        "CONFIG-004",
+        "AUTH-004"
+      ],
+      "top_score": 13.5,
+      "margin": 2.0,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G024-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "DATA-001",
+      "ranked_ids": [
+        "DATA-001",
+        "API-005",
+        "COMP-014",
+        "REP-001",
+        "COMP-004"
+      ],
+      "top_score": 27.6,
+      "margin": 16.0,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G025-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "DATA-002",
+      "ranked_ids": [
+        "DATA-004",
+        "REP-005",
+        "COMP-014",
+        "REP-004",
+        "WORK-001"
+      ],
+      "top_score": 14.8,
+      "margin": 9.8,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G027-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "DATA-004",
+      "ranked_ids": [
+        "DATA-004",
+        "REP-004",
+        "AUTH-001",
+        "COMP-004",
+        "REP-003"
+      ],
+      "top_score": 7.9,
+      "margin": 2.1000000000000005,
+      "abstained": true,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G028-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "DATA-005",
+      "ranked_ids": [
+        "BILL-003",
+        "COMP-010",
+        "AUTH-004",
+        "DATA-005",
+        "BILL-001"
+      ],
+      "top_score": 18.4,
+      "margin": 12.999999999999998,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 1.0,
+      "mrr": 0.25,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G029-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "NOTIF-001",
+      "ranked_ids": [
+        "NOTIF-001",
+        "DATA-005",
+        "REP-005",
+        "AUTH-005",
+        "COMP-012"
+      ],
+      "top_score": 12.9,
+      "margin": 2.700000000000001,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G030-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "REP-001",
+      "ranked_ids": [
+        "REP-001",
+        "DATA-004",
+        "REP-004",
+        "COMP-006",
+        "REP-005"
+      ],
+      "top_score": 20.2,
+      "margin": 11.7,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G033-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "REP-004",
+      "ranked_ids": [
+        "DATA-005",
+        "REP-004",
+        "DATA-002",
+        "NOTIF-001",
+        "AUTH-004"
+      ],
+      "top_score": 8.8,
+      "margin": 0.40000000000000036,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G036-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "COMP-001",
+      "ranked_ids": [
+        "APP-003",
+        "BILL-003",
+        "BILL-002",
+        "AUTH-004",
+        "COMP-003"
+      ],
+      "top_score": 12.2,
+      "margin": 6.1,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G037-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "COMP-002",
+      "ranked_ids": [
+        "COMP-002",
+        "DATA-002",
+        "API-001",
+        "AUTH-002",
+        "API-004"
+      ],
+      "top_score": 11.7,
+      "margin": 4.6,
+      "abstained": true,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G038-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "COMP-003",
+      "ranked_ids": [
+        "AUTH-001",
+        "CONFIG-005",
+        "APP-001",
+        "API-005",
+        "DATA-001"
+      ],
+      "top_score": 8.5,
+      "margin": 2.0999999999999996,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G039-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "COMP-004",
+      "ranked_ids": [
+        "COMP-004",
+        "COMP-012",
+        "COMP-006",
+        "APP-005",
+        "COMP-001"
+      ],
+      "top_score": 10.7,
+      "margin": 4.999999999999999,
+      "abstained": true,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G040-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "COMP-005",
+      "ranked_ids": [
+        "COMP-006",
+        "COMP-005",
+        "REP-001",
+        "REP-005",
+        "APP-001"
+      ],
+      "top_score": 12.0,
+      "margin": 2.9000000000000004,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G042-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "COMP-007",
+      "ranked_ids": [
+        "AUTH-001",
+        "AUTH-005",
+        "COMP-007",
+        "AUTH-003",
+        "API-001"
+      ],
+      "top_score": 20.0,
+      "margin": 9.7,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G043-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "COMP-008",
+      "ranked_ids": [
+        "COMP-008",
+        "CONFIG-004",
+        "DATA-005",
+        "NOTIF-001",
+        "COMP-011"
+      ],
+      "top_score": 14.1,
+      "margin": 3.5,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G044-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "COMP-009",
+      "ranked_ids": [
+        "COMP-009",
+        "DATA-001",
+        "AUTH-005",
+        "API-001",
+        "BILL-001"
+      ],
+      "top_score": 19.4,
+      "margin": 15.7,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G045-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "COMP-010",
+      "ranked_ids": [
+        "COMP-010",
+        "APP-005",
+        "COMP-015",
+        "API-001",
+        "API-002"
+      ],
+      "top_score": 30.8,
+      "margin": 26.4,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G046-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "COMP-011",
+      "ranked_ids": [
+        "BILL-002",
+        "API-005",
+        "COMP-011",
+        "BILL-001",
+        "BILL-003"
+      ],
+      "top_score": 14.7,
+      "margin": 2.799999999999999,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G048-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "COMP-013",
+      "ranked_ids": [
+        "NOTIF-001",
+        "CONFIG-003",
+        "APP-003",
+        "APP-002",
+        "API-001"
+      ],
+      "top_score": 4.7,
+      "margin": 0.0,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G050-2",
+      "query_type": "paraphrase",
+      "expected_guide_id": "COMP-015",
+      "ranked_ids": [
+        "COMP-015",
+        "COMP-014",
+        "COMP-010",
+        "CONFIG-005",
+        "APP-005"
+      ],
+      "top_score": 17.7,
+      "margin": 9.6,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "paraphrase"
+    },
+    {
+      "id": "G001-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "API-001",
+      "ranked_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "COMP-002",
+        "API-004"
+      ],
+      "top_score": 27.9,
+      "margin": 14.099999999999998,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "G003-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "API-003",
+      "ranked_ids": [
+        "API-003",
+        "API-004",
+        "COMP-002",
+        "APP-001",
+        "REP-005"
+      ],
+      "top_score": 15.1,
+      "margin": 6.799999999999999,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "G007-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "APP-002",
+      "ranked_ids": [
+        "APP-002",
+        "APP-001",
+        "COMP-005",
+        "BILL-003",
+        "COMP-006"
+      ],
+      "top_score": 14.9,
+      "margin": 7.5,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "G011-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "AUTH-001",
+      "ranked_ids": [
+        "AUTH-001",
+        "AUTH-002",
+        "AUTH-005",
+        "COMP-007",
+        "COMP-003"
+      ],
+      "top_score": 24.9,
+      "margin": 6.799999999999997,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "G013-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "AUTH-003",
+      "ranked_ids": [
+        "AUTH-003",
+        "COMP-001",
+        "AUTH-002",
+        "DATA-001",
+        "API-001"
+      ],
+      "top_score": 31.0,
+      "margin": 24.8,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "G017-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "BILL-002",
+      "ranked_ids": [
+        "BILL-002",
+        "BILL-003",
+        "AUTH-001",
+        "AUTH-004",
+        "COMP-006"
+      ],
+      "top_score": 18.3,
+      "margin": 9.700000000000001,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "G019-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "CONFIG-001",
+      "ranked_ids": [
+        "CONFIG-001",
+        "AUTH-005",
+        "CONFIG-002",
+        "COMP-003",
+        "CONFIG-005"
+      ],
+      "top_score": 37.0,
+      "margin": 32.8,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "G023-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "CONFIG-005",
+      "ranked_ids": [
+        "CONFIG-005",
+        "CONFIG-004",
+        "COMP-014",
+        "REP-005",
+        "AUTH-004"
+      ],
+      "top_score": 24.0,
+      "margin": 11.3,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "G025-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "DATA-002",
+      "ranked_ids": [
+        "DATA-002",
+        "REP-003",
+        "NOTIF-001",
+        "API-003",
+        "CONFIG-001"
+      ],
+      "top_score": 14.4,
+      "margin": 4.700000000000001,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "G027-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "DATA-004",
+      "ranked_ids": [
+        "DATA-004",
+        "DATA-005",
+        "COMP-004",
+        "API-005",
+        "COMP-003"
+      ],
+      "top_score": 24.5,
+      "margin": 9.8,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "G029-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "NOTIF-001",
+      "ranked_ids": [
+        "NOTIF-001",
+        "AUTH-002",
+        "CONFIG-001",
+        "COMP-013",
+        "AUTH-001"
+      ],
+      "top_score": 25.3,
+      "margin": 15.100000000000001,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "G031-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "REP-002",
+      "ranked_ids": [
+        "REP-001",
+        "REP-002",
+        "COMP-013",
+        "REP-005",
+        "APP-003"
+      ],
+      "top_score": 10.7,
+      "margin": 0.7999999999999989,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "G033-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "REP-004",
+      "ranked_ids": [
+        "REP-004",
+        "COMP-012",
+        "DATA-002",
+        "APP-005",
+        "DATA-004"
+      ],
+      "top_score": 23.0,
+      "margin": 11.5,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "G039-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "COMP-004",
+      "ranked_ids": [
+        "DATA-005",
+        "COMP-012",
+        "COMP-004",
+        "DATA-004",
+        "DATA-001"
+      ],
+      "top_score": 16.1,
+      "margin": 6.000000000000002,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "G043-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "COMP-008",
+      "ranked_ids": [
+        "COMP-008",
+        "COMP-011",
+        "COMP-014",
+        "BILL-002",
+        "WORK-001"
+      ],
+      "top_score": 26.3,
+      "margin": 15.100000000000001,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "G045-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "COMP-010",
+      "ranked_ids": [
+        "COMP-010",
+        "COMP-015",
+        "CONFIG-005",
+        "CONFIG-004",
+        "REP-003"
+      ],
+      "top_score": 24.5,
+      "margin": 19.0,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "G047-3",
+      "query_type": "noisy_typo",
+      "expected_guide_id": "COMP-012",
+      "ranked_ids": [
+        "REP-004",
+        "COMP-012",
+        "REP-001",
+        "DATA-004",
+        "COMP-004"
+      ],
+      "top_score": 37.2,
+      "margin": 12.500000000000004,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "type": "noisy_typo"
+    },
+    {
+      "id": "SA-001",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "COMP-014",
+        "APP-003",
+        "WORK-001",
+        "API-001",
+        "COMP-007"
+      ],
+      "top_score": 13.5,
+      "margin": 1.5,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "SA-004",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "APP-001",
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004"
+      ],
+      "top_score": 7.6,
+      "margin": 7.6,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "SA-006",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "BILL-002",
+        "AUTH-004",
+        "CONFIG-003",
+        "COMP-007",
+        "API-001"
+      ],
+      "top_score": 17.2,
+      "margin": 0.0,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "SA-007",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "CONFIG-004",
+        "APP-005",
+        "DATA-002",
+        "BILL-002",
+        "API-001"
+      ],
+      "top_score": 15.1,
+      "margin": 5.699999999999999,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "SA-008",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "AUTH-001",
+        "DATA-001",
+        "CONFIG-001",
+        "COMP-011",
+        "REP-001"
+      ],
+      "top_score": 11.2,
+      "margin": 1.3999999999999986,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "SA-009",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "CONFIG-004",
+        "COMP-001",
+        "COMP-013",
+        "BILL-002",
+        "AUTH-004"
+      ],
+      "top_score": 16.7,
+      "margin": 12.399999999999999,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "SA-012",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "COMP-010",
+        "APP-005",
+        "COMP-015",
+        "API-001",
+        "API-002"
+      ],
+      "top_score": 11.8,
+      "margin": 1.8000000000000007,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "SA-014",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "REP-001",
+        "COMP-008",
+        "DATA-003",
+        "DATA-001",
+        "API-001"
+      ],
+      "top_score": 17.2,
+      "margin": 8.799999999999999,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "SA-015",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "REP-004",
+        "BILL-003",
+        "NOTIF-001",
+        "COMP-003",
+        "COMP-012"
+      ],
+      "top_score": 6.8,
+      "margin": 0.20000000000000018,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "SA-016",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "COMP-010",
+        "COMP-015",
+        "API-001",
+        "API-002",
+        "API-003"
+      ],
+      "top_score": 14.6,
+      "margin": 8.6,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "SA-017",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "APP-004",
+        "CONFIG-002",
+        "APP-002",
+        "COMP-015",
+        "CONFIG-005"
+      ],
+      "top_score": 11.7,
+      "margin": 2.0,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "SA-018",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "COMP-014",
+        "AUTH-004",
+        "APP-003",
+        "CONFIG-003",
+        "APP-004"
+      ],
+      "top_score": 10.0,
+      "margin": 4.7,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "SA-019",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "AUTH-001",
+        "AUTH-005",
+        "API-001",
+        "API-002",
+        "API-003"
+      ],
+      "top_score": 7.1,
+      "margin": 0.5999999999999996,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "SA-020",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-005"
+      ],
+      "top_score": 0.0,
+      "margin": 0.0,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "SA-022",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-005"
+      ],
+      "top_score": 0.0,
+      "margin": 0.0,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "SA-023",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "AUTH-004",
+        "BILL-002",
+        "CONFIG-003",
+        "COMP-007",
+        "COMP-015"
+      ],
+      "top_score": 16.6,
+      "margin": 1.6000000000000014,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "SA-025",
+      "query_type": "short_ambiguous",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "APP-003",
+        "CONFIG-005",
+        "CONFIG-004",
+        "CONFIG-002",
+        "REP-005"
+      ],
+      "top_score": 12.5,
+      "margin": 3.6999999999999993,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "short_ambiguous"
+    },
+    {
+      "id": "G004-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "API-004",
+      "ranked_ids": [
+        "COMP-002",
+        "API-004",
+        "REP-001",
+        "REP-005",
+        "COMP-005"
+      ],
+      "top_score": 16.5,
+      "margin": 5.9,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "G010-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "APP-005",
+      "ranked_ids": [
+        "APP-005",
+        "REP-004",
+        "REP-003",
+        "DATA-002",
+        "CONFIG-004"
+      ],
+      "top_score": 24.7,
+      "margin": 17.299999999999997,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "G014-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "AUTH-004",
+      "ranked_ids": [
+        "AUTH-004",
+        "CONFIG-003",
+        "DATA-001",
+        "CONFIG-005",
+        "COMP-001"
+      ],
+      "top_score": 33.6,
+      "margin": 22.700000000000003,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "G016-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "BILL-001",
+      "ranked_ids": [
+        "BILL-001",
+        "API-004",
+        "BILL-002",
+        "REP-001",
+        "COMP-011"
+      ],
+      "top_score": 26.3,
+      "margin": 14.0,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "G018-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "BILL-003",
+      "ranked_ids": [
+        "BILL-003",
+        "CONFIG-004",
+        "COMP-012",
+        "DATA-001",
+        "APP-005"
+      ],
+      "top_score": 20.5,
+      "margin": 12.0,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "G020-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "CONFIG-002",
+      "ranked_ids": [
+        "CONFIG-002",
+        "REP-005",
+        "COMP-013",
+        "CONFIG-001",
+        "COMP-004"
+      ],
+      "top_score": 12.2,
+      "margin": 2.3999999999999986,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "G022-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "CONFIG-004",
+      "ranked_ids": [
+        "CONFIG-004",
+        "APP-005",
+        "CONFIG-005",
+        "BILL-003",
+        "REP-001"
+      ],
+      "top_score": 26.7,
+      "margin": 20.5,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "G024-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "DATA-001",
+      "ranked_ids": [
+        "DATA-001",
+        "REP-001",
+        "COMP-011",
+        "API-005",
+        "COMP-012"
+      ],
+      "top_score": 20.3,
+      "margin": 5.9,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "G028-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "DATA-005",
+      "ranked_ids": [
+        "DATA-005",
+        "DATA-004",
+        "DATA-002",
+        "API-005",
+        "BILL-001"
+      ],
+      "top_score": 16.2,
+      "margin": 5.6,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "G030-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "REP-001",
+      "ranked_ids": [
+        "REP-001",
+        "APP-005",
+        "COMP-011",
+        "DATA-003",
+        "API-003"
+      ],
+      "top_score": 25.1,
+      "margin": 18.5,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "G032-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "REP-003",
+      "ranked_ids": [
+        "REP-003",
+        "DATA-003",
+        "DATA-002",
+        "COMP-004",
+        "COMP-002"
+      ],
+      "top_score": 29.1,
+      "margin": 9.600000000000001,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "G036-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "COMP-001",
+      "ranked_ids": [
+        "COMP-001",
+        "APP-003",
+        "CONFIG-003",
+        "AUTH-004",
+        "BILL-002"
+      ],
+      "top_score": 32.1,
+      "margin": 20.5,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "G038-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "COMP-003",
+      "ranked_ids": [
+        "COMP-003",
+        "API-001",
+        "COMP-002",
+        "CONFIG-001",
+        "DATA-002"
+      ],
+      "top_score": 13.1,
+      "margin": 5.0,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "G040-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "COMP-005",
+      "ranked_ids": [
+        "COMP-005",
+        "COMP-006",
+        "APP-001",
+        "COMP-003",
+        "REP-001"
+      ],
+      "top_score": 31.8,
+      "margin": 16.5,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "G046-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "COMP-011",
+      "ranked_ids": [
+        "COMP-011",
+        "BILL-002",
+        "COMP-008",
+        "BILL-001",
+        "API-005"
+      ],
+      "top_score": 32.8,
+      "margin": 15.699999999999996,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "G048-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "COMP-013",
+      "ranked_ids": [
+        "CONFIG-004",
+        "COMP-013",
+        "CONFIG-002",
+        "COMP-001",
+        "COMP-007"
+      ],
+      "top_score": 25.5,
+      "margin": 9.100000000000001,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "G050-3",
+      "query_type": "multi_symptom",
+      "expected_guide_id": "COMP-015",
+      "ranked_ids": [
+        "COMP-015",
+        "COMP-014",
+        "CONFIG-005",
+        "AUTH-002",
+        "COMP-003"
+      ],
+      "top_score": 28.0,
+      "margin": 23.7,
+      "abstained": false,
+      "top1": 1.0,
+      "top3": 1.0,
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "type": "multi_symptom"
+    },
+    {
+      "id": "OOS-001",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-005"
+      ],
+      "top_score": 0.0,
+      "margin": 0.0,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-003",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-005"
+      ],
+      "top_score": 0.0,
+      "margin": 0.0,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-004",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "AUTH-002",
+        "AUTH-001",
+        "CONFIG-002",
+        "API-001",
+        "API-002"
+      ],
+      "top_score": 33.9,
+      "margin": 23.4,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-007",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "API-004",
+        "DATA-001",
+        "APP-001",
+        "REP-002",
+        "API-001"
+      ],
+      "top_score": 11.7,
+      "margin": 5.3999999999999995,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-008",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-005"
+      ],
+      "top_score": 0.0,
+      "margin": 0.0,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-009",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-005"
+      ],
+      "top_score": 0.0,
+      "margin": 0.0,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-010",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-005"
+      ],
+      "top_score": 0.0,
+      "margin": 0.0,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-011",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "AUTH-004",
+        "CONFIG-005",
+        "COMP-012",
+        "API-001",
+        "API-002"
+      ],
+      "top_score": 11.1,
+      "margin": 4.699999999999999,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-012",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "AUTH-005",
+        "API-001",
+        "BILL-001",
+        "APP-003",
+        "API-002"
+      ],
+      "top_score": 7.3,
+      "margin": 2.5,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-013",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "BILL-003",
+        "CONFIG-003",
+        "CONFIG-004",
+        "AUTH-004",
+        "APP-003"
+      ],
+      "top_score": 8.9,
+      "margin": 1.3000000000000007,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-014",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-005"
+      ],
+      "top_score": 0.0,
+      "margin": 0.0,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-015",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "COMP-014",
+        "APP-005",
+        "CONFIG-002",
+        "COMP-003",
+        "COMP-011"
+      ],
+      "top_score": 15.3,
+      "margin": 9.8,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-016",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-005"
+      ],
+      "top_score": 0.0,
+      "margin": 0.0,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-017",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-005"
+      ],
+      "top_score": 0.0,
+      "margin": 0.0,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-019",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "COMP-006",
+        "APP-001",
+        "API-001",
+        "API-002",
+        "API-003"
+      ],
+      "top_score": 16.8,
+      "margin": 12.200000000000001,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-020",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-005"
+      ],
+      "top_score": 0.0,
+      "margin": 0.0,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-022",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "APP-002",
+        "REP-003",
+        "COMP-004",
+        "COMP-006",
+        "API-001"
+      ],
+      "top_score": 12.3,
+      "margin": 7.700000000000001,
+      "abstained": false,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-025",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-005"
+      ],
+      "top_score": 0.0,
+      "margin": 0.0,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-026",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "CONFIG-001",
+        "AUTH-004",
+        "AUTH-001",
+        "AUTH-005",
+        "API-002"
+      ],
+      "top_score": 10.3,
+      "margin": 0.10000000000000142,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-027",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-005"
+      ],
+      "top_score": 0.0,
+      "margin": 0.0,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-030",
+      "query_type": "out_of_scope",
+      "expected_guide_id": "",
+      "ranked_ids": [
+        "API-003",
+        "APP-001",
+        "DATA-003",
+        "AUTH-004",
+        "APP-002"
+      ],
+      "top_score": 7.8,
+      "margin": 0.09999999999999964,
+      "abstained": true,
+      "top1": 0.0,
+      "top3": 0.0,
+      "recall5": 0.0,
+      "mrr": 0.0,
+      "type": "out_of_scope"
+    }
+  ]
+}
