@@ -93,7 +93,7 @@ export function Workspace({ initialTab = "text", initialSessionId }: Props) {
         result = await api.analyzeText(combined, context);
       }
       setAnalysis(result);
-      router.replace(`/troubleshoot?session=${result.session_id}`, { scroll: false });
+      router.replace(`/troubleshoot/?session=${result.session_id}`, { scroll: false });
       refreshTimeline(result.session_id);
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Could not reach the DevAssist AI backend.");
@@ -113,7 +113,7 @@ export function Workspace({ initialTab = "text", initialSessionId }: Props) {
     setProblem("");
     setErrorMessage("");
     setImageFile(null);
-    router.replace("/troubleshoot", { scroll: false });
+    router.replace("/troubleshoot/", { scroll: false });
   }
 
   const canAnalyze = tab === "image" ? !!imageFile : problem.trim().length > 0 || errorMessage.trim().length > 0;

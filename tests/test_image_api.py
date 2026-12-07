@@ -56,6 +56,42 @@ def test_non_image_content_type_returns_415(client):
     assert response.status_code == 415
 
 
+def test_upload_then_follow_up_flow_returns_200(client, monkeypatch):
+    import app.backend.routers.analyze as analyze_router
+
+    monkeypatch.setattr(
+        analyze_router,
+        "extract_text_from_bytes",
+        lambda _raw: {
+            "text": "my API calls keep returning 401 unauthorized because the bearer token may have expired",
+            "elapsed_seconds": 0.01,
+        },
+    )
+
+    upload = client.post(
+        "/api/analyze-image",
+        files={"image": ("error.png", make_png_with_text(), "image/png")},
+    )
+
+    assert upload.status_code == 200
+    result = upload.json()
+    assert result["decision"] == "answer"
+    assert result["guide_id"] == "API-001"
+
+    session_id = result["session_id"]
+    guide_id = result["guide_id"]
+
+    assert client.get(f"/api/sessions/{session_id}").status_code == 200
+    assert client.get(f"/api/knowledge/guides/{guide_id}").status_code == 200
+    assert client.get("/api/saved-solutions").status_code == 200
+
+    step = client.post(
+        f"/api/troubleshooting/{session_id}/result",
+        json={"result": "resolved", "note": "The 401 is fixed"},
+    )
+    assert step.status_code == 200
+
+
 def test_missing_tesseract_binary_returns_503(client, monkeypatch):
     import app.backend.ocr.extractor as extractor
 
