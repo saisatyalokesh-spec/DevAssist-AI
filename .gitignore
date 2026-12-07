@@ -8,6 +8,7 @@ env/
 devassist.db
 *.db
 .env
+.venv*/
 
 # --- Node / frontend ---
 app/frontend/node_modules/

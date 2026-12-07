@@ -5,9 +5,6 @@ Table names and columns follow spec section 28 (support_sessions,
 troubleshooting_steps, escalations, saved_solutions) plus two small
 additions needed to make the app actually work end-to-end:
 
-  * `users` is included per the spec list but this build is single-tenant
-    (no login screen was requested — the spec explicitly says no user
-    profile section in the UI) so it is not wired into the API yet.
   * `support_messages` is folded into `troubleshooting_steps` (each step's
     instruction + the junior developer's reported result *is* the message
     history) rather than kept as a separate parallel table, since spec
@@ -34,13 +31,6 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
-class User(Base):
-    __tablename__ = "users"
-    id = Column(String, primary_key=True, default=_uuid)
-    name = Column(String, default="Junior Developer")
-    created_at = Column(DateTime, default=_now)
-
-
 class SupportSession(Base):
     __tablename__ = "support_sessions"
 
@@ -61,7 +51,7 @@ class SupportSession(Base):
     responsible_team = Column(String, default="")
     current_step_index = Column(Integer, default=0)
     created_at = Column(DateTime, default=_now)
-    updated_at = Column(DateTime, default=_now)
+    updated_at = Column(DateTime, default=_now, onupdate=_now)
 
     steps = relationship("TroubleshootingStep", back_populates="session",
                           cascade="all, delete-orphan", order_by="TroubleshootingStep.step_number")

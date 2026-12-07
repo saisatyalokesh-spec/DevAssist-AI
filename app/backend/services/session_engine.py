@@ -62,14 +62,19 @@ def _upsert_saved_solution(db: DbSession, session: db_models.SupportSession, gui
     values = dict(
         problem=session.problem,
         category=session.category or (guide.category if guide else ""),
-        guide_title=guide.title if guide else "",
         guide_id=session.guide_id or "",
-        possible_causes=guide.causes if guide else [],
-        steps=guide.steps if guide else [],
-        solution=guide.solution if guide else "",
         team=session.responsible_team or (guide.team if guide else ""),
         status=session.status,
     )
+    # Guide-derived content is only (over)written when a guide is supplied, so
+    # an escalation without a guide never blanks out guidance already saved.
+    if guide is not None:
+        values.update(
+            guide_title=guide.title,
+            possible_causes=guide.causes,
+            steps=guide.steps,
+            solution=guide.solution,
+        )
 
     if existing:
         for key, value in values.items():
@@ -233,7 +238,7 @@ def process_step_result(
 
     # ---- DIFFERENT ERROR: re-run RAG with new context ---------------
     if payload.result == "different_error":
-        matches = engine.re_query(session.problem, prior_step_texts, payload.note or "")
+        matches = engine.re_query(session.problem, payload.note or "")
         best_guide, best_score = matches[0]
 
         if best_score < CONFIDENCE_THRESHOLD:
@@ -244,7 +249,7 @@ def process_step_result(
                 team=session.responsible_team or "Unassigned – Needs Triage",
                 context={"reported_result": payload.note},
             ))
-            _upsert_saved_solution(db, session, guide=None)
+            _upsert_saved_solution(db, session, guide=guide)
             db.commit()
             db.refresh(session)
             return schemas.AnalysisResponse(

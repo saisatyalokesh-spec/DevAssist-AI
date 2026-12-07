@@ -35,10 +35,6 @@ DATABASE_URL = os.environ.get(
     "DATABASE_URL", f"sqlite:///{(BASE_DIR / 'devassist.db').as_posix()}"
 )
 
-# Below this confidence score (0-100), a match is not trusted (kept in sync
-# with app/rag/engine.py's CONFIDENCE_THRESHOLD for reference/display use).
-CONFIDENCE_THRESHOLD = 12.0
-
 CORS_ORIGINS = os.environ.get(
     "CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
 ).split(",")

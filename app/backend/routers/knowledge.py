@@ -1,4 +1,5 @@
 import shutil
+import uuid
 
 from fastapi import APIRouter, HTTPException, Query, UploadFile, File, Form
 
@@ -9,9 +10,7 @@ from app.rag.parser import parse_docx
 
 router = APIRouter(prefix="/api/knowledge", tags=["knowledge"])
 
-ALLOWED_DOCX_TYPES = (
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-)
+MAX_UPLOAD_BYTES = 5 * 1024 * 1024  # 5 MB
 
 
 @router.get("/guides", response_model=list[schemas.GuideSummary])
@@ -98,11 +97,15 @@ async def upload_guide_document(
         raise HTTPException(status_code=400, detail="Only .docx files are supported.")
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
-    tmp_path = RAW_DIR / f"_upload_tmp_{collection}.docx"
+    tmp_path = RAW_DIR / f"_upload_tmp_{uuid.uuid4().hex}.docx"  # unique: no clash between concurrent uploads
     target_path = COMMON_DOC_PATH if collection == "common" else COMPLEX_DOC_PATH
 
-    with open(tmp_path, "wb") as f:
-        shutil.copyfileobj(file.file, f)
+    content = await file.read(MAX_UPLOAD_BYTES + 1)
+    if len(content) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="File is too large (max 5 MB).")
+    if not content.startswith(b"PK"):  # .docx is a zip container
+        raise HTTPException(status_code=422, detail="This does not look like a valid .docx file.")
+    tmp_path.write_bytes(content)
 
     try:
         parsed = parse_docx(tmp_path, collection=collection)

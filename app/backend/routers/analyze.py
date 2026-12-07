@@ -1,11 +1,14 @@
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form
+from fastapi.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session as DbSession
 
 from app.backend.database import get_db
 from app.backend.services.rag_loader import get_engine
 from app.backend.services import session_engine
 from app.backend import db_models, schemas
-from app.backend.ocr.extractor import extract_text_from_bytes, extract_error_fields, OcrUnavailableError
+from app.backend.ocr.extractor import extract_text_from_bytes, InvalidImageError, OcrUnavailableError
+
+MAX_IMAGE_BYTES = 8 * 1024 * 1024  # 8 MB
 
 router = APIRouter(prefix="/api", tags=["analyze"])
 
@@ -29,10 +32,17 @@ async def analyze_image(
     db: DbSession = Depends(get_db),
 ):
     engine = get_engine()
-    image_bytes = await image.read()
+    if not (image.content_type or "").startswith("image/"):
+        raise HTTPException(status_code=415, detail="Please upload an image file (PNG, JPG, WebP).")
+    image_bytes = await image.read(MAX_IMAGE_BYTES + 1)
+    if len(image_bytes) > MAX_IMAGE_BYTES:
+        raise HTTPException(status_code=413, detail="Image is too large (max 8 MB).")
 
     try:
-        ocr_result = extract_text_from_bytes(image_bytes)
+        # Tesseract is CPU-bound/blocking; keep it off the async event loop.
+        ocr_result = await run_in_threadpool(extract_text_from_bytes, image_bytes)
+    except InvalidImageError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
     except OcrUnavailableError as exc:
         raise HTTPException(status_code=503, detail=str(exc))
 
@@ -51,13 +61,6 @@ async def analyze_image(
     result.message = (result.message + " " if result.message else "") + \
         f"(extracted from screenshot in {ocr_result['elapsed_seconds']}s)"
     return result
-
-
-@router.get("/analyze-image/fields")
-def analyze_image_fields(text: str):
-    """Best-effort structured fields (endpoint / status / error code) from OCR text,
-    used by the 'Extracted Context' panel in the upload flow."""
-    return extract_error_fields(text)
 
 
 @router.post("/troubleshooting/{session_id}/result", response_model=schemas.AnalysisResponse)

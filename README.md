@@ -1,5 +1,7 @@
 # 🧭 DevAssist AI — FastAPI + Next.js
 
+[![CI](https://github.com/saisatyalokesh-spec/DevAssist-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/saisatyalokesh-spec/DevAssist-AI/actions/workflows/ci.yml)
+
 **Debug Smarter. Build Faster.**
 
 An AI-powered technical troubleshooting assistant for SaaS support teams. Describe a problem, paste

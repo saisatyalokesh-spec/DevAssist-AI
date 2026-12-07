@@ -8,10 +8,6 @@ in the notebook. What's added here, to satisfy the project spec:
     AND together, so the API can either search everything (best recall,
     what your notebook did) or restrict to one collection (what section 5
     / 26 of the spec ask for: "distinguish between Common and Complex").
-  * `classify()` gives a lightweight Common-vs-Complex signal so the UI can
-    show which knowledge base a ticket was routed to, using cues from
-    section 5 of the spec (multi-user / intermittent / "some but not
-    others" language -> Complex).
   * `next_step()` supports the iterative troubleshooting loop (spec section
     18): given a guide and how many steps have already been completed,
     return the next step, or signal that the guide is exhausted (escalate).
@@ -22,7 +18,6 @@ in the notebook. What's added here, to satisfy the project spec:
 
 from __future__ import annotations
 
-import re
 from pathlib import Path
 
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -35,13 +30,6 @@ from .parser import load_knowledge_base
 # guessing, DevAssist AI asks for more detail or recommends escalation.
 # (Matches CONFIDENCE_THRESHOLD from the notebook.)
 CONFIDENCE_THRESHOLD = 12.0
-
-COMPLEX_HINTS = (
-    "some users", "one user but not another", "intermittent", "sometimes",
-    "partially", "some but not", "works in test", "after credential rotation",
-    "after a product update", "returns after", "multiple users", "differs from",
-)
-
 
 class DevAssistEngine:
     """Loads both knowledge bases once, then matches customer problems against them."""
@@ -80,17 +68,6 @@ class DevAssistEngine:
     def guide_by_id(self, guide_id: str) -> Guide | None:
         return next((g for g in self.guides if g.guide_id == guide_id), None)
 
-    # -- classification --------------------------------------------------
-
-    def classify(self, problem_text: str) -> str:
-        """Very lightweight Common vs Complex signal, per spec section 5/26.
-        This does not gate retrieval (retrieval always searches everything,
-        for best recall) — it's just used to label the ticket in the UI."""
-        lower = (problem_text or "").lower()
-        if any(hint in lower for hint in COMPLEX_HINTS):
-            return "complex"
-        return "common"
-
     # -- retrieval --------------------------------------------------------
 
     def match(self, problem_text: str, top_k: int = 3, collection: str | None = None) -> list[tuple[Guide, float]]:
@@ -99,8 +76,7 @@ class DevAssistEngine:
         collection). Returns a list of (Guide, confidence_score) tuples,
         best first.
         """
-        query_text = self._enrich_screenshot_query(problem_text)
-        query_vec = self.vectorizer.transform([query_text])
+        query_vec = self.vectorizer.transform([problem_text or ""])
         scores = cosine_similarity(query_vec, self.doc_matrix)[0]
 
         if collection in ("common", "complex"):
@@ -111,32 +87,25 @@ class DevAssistEngine:
         ranked = sorted(candidate_idx, key=lambda i: scores[i], reverse=True)[:top_k]
         return [(self.guides[i], round(float(scores[i]) * 100, 1)) for i in ranked]
 
-    def re_query(self, original_text: str, prior_steps: list[str], new_result_text: str, top_k: int = 3):
-        """Spec section 2 / 18: combine the original ticket, the steps already
-        tried, and the junior developer's new reported result, then search
-        again. Used when a step is reported as 'still failing' with a
-        materially different symptom, or 'a different error appeared'."""
-        combined = " ".join([
-            original_text or "",
-            " ".join(prior_steps),
-            new_result_text or "",
-        ])
-        return self.match(combined, top_k=top_k)
+    def re_query(self, original_text: str, new_result_text: str, top_k: int = 3):
+        """Re-run retrieval after the developer reports a *different* error.
 
-    @staticmethod
-    def _enrich_screenshot_query(problem_text: str) -> str:
-        """Add explicit meaning when one screenshot shows both success and failure."""
-        text = problem_text or ""
-        lower = text.lower()
-        has_notification = "notification" in lower
-        has_failure = any(word in lower for word in ("error", "unable", "failed"))
-        has_success = any(phrase in lower for phrase in (
-            "new notification", "new message", "notification sent"
-        ))
-        if has_notification and has_failure and has_success:
-            return (text + " Some users receive notifications while other users do not. "
-                    "Compare notification preferences and user settings.")
-        return text
+        The newly reported error is the strongest signal, so it is repeated
+        (weighted x3) while the original ticket is kept once as light context.
+        The previous implementation concatenated the original text, every step
+        already tried and the new error. The original text dominated the TF-IDF
+        vector, so a genuinely different error almost never switched guide.
+        """
+        new_text = (new_result_text or "").strip()
+        if not new_text:
+            return self.match(original_text or "", top_k=top_k)
+        # If the new report on its own matches nothing, do not let the old
+        # ticket text prop up a confident-looking answer: abstain instead.
+        standalone = self.match(new_text, top_k=top_k)
+        if standalone[0][1] < CONFIDENCE_THRESHOLD:
+            return standalone
+        combined = " ".join([new_text] * 3 + [original_text or ""])
+        return self.match(combined, top_k=top_k)
 
 
 def analyze(engine: DevAssistEngine, problem_text: str) -> dict:

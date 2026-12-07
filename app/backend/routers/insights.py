@@ -11,30 +11,24 @@ router = APIRouter(prefix="/api", tags=["insights"])
 
 @router.get("/insights", response_model=schemas.InsightsOut)
 def get_insights(db: DbSession = Depends(get_db)):
-    total_sessions = db.query(func.count(db_models.SupportSession.id)).scalar() or 0
+    # One grouped query instead of five separate COUNT queries.
+    rows = (
+        db.query(db_models.SupportSession.status, func.count(db_models.SupportSession.id))
+        .group_by(db_models.SupportSession.status)
+        .all()
+    )
+    by_status = {status: n for status, n in rows}
     guides_retrieved = (
         db.query(func.count(db_models.SupportSession.id))
         .filter(db_models.SupportSession.guide_id != "")
         .scalar() or 0
     )
-    active = (
-        db.query(func.count(db_models.SupportSession.id))
-        .filter(db_models.SupportSession.status == "in_progress")
-        .scalar() or 0
-    )
-    escalated = (
-        db.query(func.count(db_models.SupportSession.id))
-        .filter(db_models.SupportSession.status == "escalated")
-        .scalar() or 0
-    )
-    solved = (
-        db.query(func.count(db_models.SupportSession.id))
-        .filter(db_models.SupportSession.status == "solved")
-        .scalar() or 0
-    )
     return schemas.InsightsOut(
-        problems_analyzed=total_sessions, guides_retrieved=guides_retrieved,
-        active_sessions=active, escalated=escalated, solved=solved,
+        problems_analyzed=sum(by_status.values()),
+        guides_retrieved=guides_retrieved,
+        active_sessions=by_status.get("in_progress", 0),
+        escalated=by_status.get("escalated", 0),
+        solved=by_status.get("solved", 0),
     )
 
 

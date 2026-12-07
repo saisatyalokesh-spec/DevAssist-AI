@@ -70,12 +70,6 @@ export const api = {
     return request<AnalysisResponse>("/api/analyze-image", { method: "POST", body: form });
   },
 
-  extractImageFields(text: string) {
-    return request<{ endpoint: string | null; status_line: string | null; error_code: string | null }>(
-      `/api/analyze-image/fields?text=${encodeURIComponent(text)}`
-    );
-  },
-
   submitStepResult(sessionId: string, result: StepResultType, note?: string) {
     return request<AnalysisResponse>(`/api/troubleshooting/${sessionId}/result`, {
       method: "POST",
